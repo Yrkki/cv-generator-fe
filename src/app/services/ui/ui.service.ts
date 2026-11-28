@@ -182,4 +182,21 @@ export class UiService {
       return style;
     }
   }
+
+  /**
+   * Tooltip, also the accessible name. It describes the state that the control turns on, e.g. 'Pipeline spaced out':
+   * the UI text, prefixed with the section of its entity, e.g. 'Pipeline spaced out'. A key that is no entity names a
+   * cross-section scope, so its own UI text is the prefix, e.g. 'Sorter toolbar collapsed'. Capitalized, e.g. 'Tag cloud'.
+   *
+   * @param key The UI text key, e.g. 'spaced out'.
+   * @param entityKey The entity key, e.g. 'Pipeline', or a scope key, e.g. 'Sorter'. Blank for a shared (global) setting
+   * or a value.
+   *
+   * @returns The tooltip.
+   */
+  public tooltipOf(key: string, entityKey = '') {
+    const text = this.uiAdjusterService.stripTrailingColon(this.uiText(key));
+    const prefix = entityKey ? (this.sectionText(entityKey) || this.uiText(entityKey)) : '';
+    return StringExService.capitalize(prefix ? `${prefix} ${text}` : text);
+  }
 }

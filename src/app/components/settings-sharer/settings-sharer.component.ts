@@ -13,7 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, ElementRef, ViewChild, inject } from '@angular/core';
 
 import { Indexable } from '../../interfaces/indexable';
 
@@ -21,6 +21,7 @@ import { SanitizerService } from '../../services/sanitizer/sanitizer.service';
 import { InputService } from '../../services/input/input.service';
 import { UiService } from '../../services/ui/ui.service';
 import { PersistenceService } from '../../services/persistence/persistence.service';
+import { ChangeNotificationService } from '../../services/change-notification/change-notification.service';
 
 /**
  * Settings sharer component
@@ -44,6 +45,10 @@ export class SettingsSharerComponent {
   /** The upload settings clickable element. */
   @ViewChild('clickableUploadSettings') clickableUploadSettings?: ElementRef<HTMLAnchorElement>;
 
+  /** Refreshes the tooltips when asynchronously loaded UI data changes. */
+  private readonly changedSubscription = this.changeNotificationService
+    .markForCheckOnChanged(inject(ChangeDetectorRef), inject(DestroyRef));
+
   /** The default settings file name. */
   public get defaultSettingsFileName() { return 'settings' + this.defaultSettingsFileExtension; }
 
@@ -57,6 +62,15 @@ export class SettingsSharerComponent {
     );
   }
 
+  /** Tooltip and accessible name. */
+  public tooltipOf(key: string) { return this.uiService.tooltipOf(this.uiService.uiText(key)); }
+
+  /** Download settings tooltip and accessible name. */
+  public get downloadSettingsTooltip() { return this.tooltipOf('Download settings'); }
+
+  /** Upload settings tooltip and accessible name. */
+  public get uploadSettingsTooltip() { return this.tooltipOf('Upload settings'); }
+
   /**
    * Constructs the settings sharer component.
    * ~constructor
@@ -65,12 +79,14 @@ export class SettingsSharerComponent {
    * @param uiService The ui service injected dependency.
    * @param sanitizerService The DOM sanitizer service injected dependency.
    * @param persistenceService The persistence service injected dependency.
+   * @param changeNotificationService The change notification service injected dependency.
    */
   constructor(
-    public inputService: InputService,
-    public uiService: UiService,
-    private sanitizerService: SanitizerService,
-    public persistenceService: PersistenceService,
+    public readonly inputService: InputService,
+    public readonly uiService: UiService,
+    private readonly sanitizerService: SanitizerService,
+    public readonly persistenceService: PersistenceService,
+    private readonly changeNotificationService: ChangeNotificationService,
   ) {
   }
 

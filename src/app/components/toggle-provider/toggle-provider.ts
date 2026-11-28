@@ -59,16 +59,13 @@ export abstract class ToggleProvider {
    * Tooltip, also the accessible name. It describes the state that the control turns on, e.g. 'Pipeline spaced out':
    * the UI text, prefixed with the section of its entity, e.g. 'Pipeline spaced out'. A key that is no entity names a
    * cross-section scope, so its own UI text is the prefix, e.g. 'Sorter toolbar collapsed'. Capitalized, e.g. 'Tag cloud'.
-   *
+   * ~delegate to {@link UiService.tooltipOf}
+   * 
    * @param key The UI text key, e.g. 'spaced out'.
    * @param entityKey The entity key, e.g. 'Pipeline', or a scope key, e.g. 'Sorter'. Blank for a shared (global) setting
    * or a value.
    *
    * @returns The tooltip.
    */
-  public tooltipOf(key: string, entityKey = this.entityKey) {
-    const text = this.uiService.uiAdjusterService.stripTrailingColon(this.uiService.uiText(key));
-    const prefix = entityKey ? (this.uiService.sectionText(entityKey) || this.uiService.uiText(entityKey)) : '';
-    return StringExService.capitalize(prefix ? `${prefix} ${text}` : text);
-  }
+  public tooltipOf(key: string, entityKey = this.entityKey) { return this.uiService.tooltipOf(key, entityKey);}
 }

@@ -13,7 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TestBed } from '@angular/core/testing';
 import { HttpClientModule } from '@angular/common/http';
@@ -77,6 +77,26 @@ describe('UiService', () => {
       readAll = service.getFrequencyStyle(frequency, emphasis);
     });
     expect(service).toBeTruthy();
+  });
+
+  it('should strip a trailing colon and capitalize tooltip text without an entity prefix', () => {
+    vi.spyOn(service, 'uiText').mockReturnValue('download settings:');
+
+    expect(service.tooltipOf('Download settings')).toBe('Download settings');
+  });
+
+  it('should prefix tooltip text with the entity section when available', () => {
+    vi.spyOn(service, 'uiText').mockReturnValue('spaced out:');
+    vi.spyOn(service, 'sectionText').mockReturnValue('Project Summary');
+
+    expect(service.tooltipOf('spaced out', 'Project Summary')).toBe('Project Summary spaced out');
+  });
+
+  it('should fall back to the entity UI text when it has no section text', () => {
+    vi.spyOn(service, 'uiText').mockImplementation((key) => key === 'spaced out' ? 'spaced out:' : 'Sorter');
+    vi.spyOn(service, 'sectionText').mockReturnValue('');
+
+    expect(service.tooltipOf('spaced out', 'Sorter')).toBe('Sorter spaced out');
   });
 
   it('should check replaceAll', () => {

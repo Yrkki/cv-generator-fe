@@ -19,6 +19,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TestingCommon } from '../../classes/testing-common/testing-common.spec';
 
 import { SettingsSharerComponent } from './settings-sharer.component';
+import { EntitiesModel } from '../../model/entities/entities.model';
+import { ChangeNotificationService } from '../../services/change-notification/change-notification.service';
 
 import { FormsModule } from '@angular/forms';
 
@@ -53,6 +55,20 @@ describe('SettingsSharerComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should strip trailing colons from the settings tooltips and accessible names after UI data changes', async () => {
+    const ui = component.uiService.ui;
+    ui['Download settings'] = { text: 'Download settings:' };
+    ui['Upload settings'] = { text: 'Upload settings:' };
+    TestBed.inject(EntitiesModel).ui = ui;
+    TestBed.inject(ChangeNotificationService).dataChanged$.next();
+    await fixture.whenStable();
+
+    expect(component.clickableDownloadSettings?.nativeElement.title).toBe('Download settings');
+    expect(component.clickableDownloadSettings?.nativeElement.getAttribute('aria-label')).toBe('Download_settings_link');
+    expect(component.clickableUploadSettings?.nativeElement.title).toBe('Upload settings');
+    expect(component.clickableUploadSettings?.nativeElement.getAttribute('aria-label')).toBe('Upload_settings_link');
+  });
+
   it('should check upload mouse click event handlers', () => {
     expect(() => {
       const settings = component.inputGroupUploadSettings;
@@ -84,6 +100,10 @@ describe('SettingsSharerComponent', () => {
       readAll = component.inputGroupUploadSettings;
       readAll = component.defaultSettingsFileName;
       readAll = component.defaultSettingsFileExtension;
+
+      readAll = component.tooltipOf('Download settings');
+      readAll = component.downloadSettingsTooltip;
+      readAll = component.uploadSettingsTooltip;
     }).not.toThrow();
   });
 
