@@ -151,7 +151,7 @@ describe('AppComponent', () => {
       };
       [false, true].forEach((context) => {
         [false, true].forEach((tinted) => {
-          debugComponent.persistenceService.setItem('context', context.toString());
+          debugComponent.persistenceService.setItem('context switcher', context.toString());
           debugComponent.persistenceService.setItem('tinted', tinted.toString());
           readAll = component.onNavStateChanged(contextConfiguration);
         });
@@ -161,7 +161,7 @@ describe('AppComponent', () => {
 
   it('should apply nav state immediately once main exists', () => {
     const configuration: ContextConfiguration = { width: '10px', backgroundColor: 'blue', name: () => 'n' };
-    debugComponent.persistenceService.setItem('context', 'true');
+    debugComponent.persistenceService.setItem('context switcher', 'true');
     debugComponent.persistenceService.setItem('tinted', 'true');
     component.onNavStateChanged(configuration);
     expect(component.main.nativeElement.style.marginLeft).toBe('10px');
@@ -169,7 +169,7 @@ describe('AppComponent', () => {
   });
   it('should replay the pending nav state after view init', () => {
     const configuration: ContextConfiguration = { width: '20px', backgroundColor: 'red', name: () => 'n' };
-    debugComponent.persistenceService.setItem('context', 'true');
+    debugComponent.persistenceService.setItem('context switcher', 'true');
     debugComponent.persistenceService.setItem('tinted', 'true');
     const main = component.main;
     Object.defineProperty(component, 'main', { value: undefined, writable: true });

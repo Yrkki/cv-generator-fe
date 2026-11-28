@@ -2,9 +2,10 @@
 // Migrate saved settings files from retired persistence keys to the current ones.
 //
 // Renamed:
+//   context               -> context switcher
+//   InstantSearch         -> instant search
 //   CV tag cloud emphasis -> Curriculum Vitae tag cloud emphasis   (and PS, PP)
 //   CvFocusThreshold      -> Curriculum Vitae focus threshold      (and Ps, Pp)
-//   InstantSearch         -> instant search
 //   Expand Pipeline       -> Pipeline spaced out                   (and Service catalog, Version): the term changed
 // Dropped only on request (off by default, because the values may still matter):
 //   --drop-expand-badges  ExpandBadges: the former single Badges section, split into Pipeline, Service catalog and Version in 2021
@@ -27,13 +28,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const renames = new Map([
+  ['context', 'context switcher'],
+
+  ['InstantSearch', 'instant search'],
+
   ['CV tag cloud emphasis', 'Curriculum Vitae tag cloud emphasis'],
   ['PS tag cloud emphasis', 'Project Summary tag cloud emphasis'],
   ['PP tag cloud emphasis', 'Project Portfolio tag cloud emphasis'],
+
   ['CvFocusThreshold', 'Curriculum Vitae focus threshold'],
   ['PsFocusThreshold', 'Project Summary focus threshold'],
   ['PpFocusThreshold', 'Project Portfolio focus threshold'],
-  ['InstantSearch', 'instant search'],
+
   ['Expand Pipeline', 'Pipeline spaced out'],
   ['Expand Service catalog', 'Service catalog spaced out'],
   ['Expand Version', 'Version spaced out'],

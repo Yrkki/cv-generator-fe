@@ -57,7 +57,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
 
   /** Context getter. */
   public get context() {
-    return this.persistenceService.getItem('context') === 'true';
+    return this.persistenceService.getItem('context switcher') === 'true';
   }
 
   /** Preparations before printing. */

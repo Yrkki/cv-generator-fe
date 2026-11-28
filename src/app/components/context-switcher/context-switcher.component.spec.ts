@@ -99,6 +99,8 @@ describe('ContextSwitcherComponent', () => {
         name: 'context name',
         storage: {} as Storage
       };
+      readAll = component.contextDisplayValue;
+      readAll = component.toggleTooltip;
       readAll = component.getCaption(context);
       readAll = component.getTitle(context);
       readAll = component.toggleNavState();

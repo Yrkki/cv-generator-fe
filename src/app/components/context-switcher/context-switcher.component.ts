@@ -22,6 +22,8 @@ import { ContextService } from '../../services/context/context.service';
 import { InputService } from '../../services/input/input.service';
 import { UiService } from '../../services/ui/ui.service';
 import { PersistenceService } from '../../services/persistence/persistence.service';
+import { ToggleService } from '../../services/toggle/toggle.service';
+import { ToggleKind } from '../../enums/toggle-kind.enum';
 
 /**
  * Context switcher "nav" component
@@ -101,6 +103,12 @@ export class ContextSwitcherComponent implements AfterViewInit {
   Initialize() {
     this.navState = this.navState;
   }
+
+  /** Gets the context display value. */
+  public get contextDisplayValue() { return ToggleService.displayValues.get(ToggleKind.Context) ?? ''; }
+
+  /** Gets the tooltip. */
+  public get toggleTooltip() { return 'Toggle ' + this.contextDisplayValue; }
 
   /** Get context caption delegate. */
   public getCaption(item: Context) { return this.contextService.getCaption(item); }

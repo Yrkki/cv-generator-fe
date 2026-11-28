@@ -43,8 +43,10 @@ export class UiAdjusterService {
     Mode: 'display mode',
     // the classifier prefix: classification moves entities between sections (the sorter's 'by' orders within one)
     classify: 'classify',
-    // the toolbar collapser label: a left-pointing triangle regardless of the decorations/captions settings
-    'toolbar collapsed': '◁', // '\u25C1';
+    // the toolbar collapser: a left-pointing triangle glyph, independent of the decorations/captions settings.
+    // Idempotent through glyphOf/acronym (the symbol is shorter than 3 chars so it passes through unchanged).
+    // Retire once the backend ui.json has "toolbar collapsed": { "text": "◁" }.
+    'toolbar collapsed': '◁', // '\u25C1'
   };
 
   /**
@@ -56,5 +58,16 @@ export class UiAdjusterService {
     for (const [key, text] of Object.entries(UiAdjusterService.texts)) {
       ui[key] = { ...ui[key], text };
     }
+  }
+
+  /**
+   * Strips a trailing colon from a tooltip/accessible-name string.
+   * Backend labels for widgets (e.g. "Download settings:") include a colon; tooltips should not.
+   *
+   * @param text The text to strip.
+   * @returns The text without a trailing colon and any surrounding whitespace it left behind.
+   */
+  public static stripTrailingColon(text: string): string {
+    return text.replace(/:$/, '').trimEnd();
   }
 }

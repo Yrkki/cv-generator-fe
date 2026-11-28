@@ -1,13 +1,12 @@
 <div #sidenav id="sidenav" class="sidenav nav d-print-none d-flex flex-column align-items-start me-3 mb-3"
   (click)="toggleNav($event)" (keypress)="inputService.keypress($event)"
-  [attr.aria-label]="uiService.label('Toggle side navigation')"
-  [title]="uiService.uiText(isEditing ? 'Stop editing' : 'Toggle side navigation')">
+  [attr.aria-label]="uiService.label(toggleTooltip)"
+  [title]="uiService.uiText(isEditing ? 'Stop editing' : toggleTooltip)">
   <div class="contexts" [class.closed]="navState === NavState.Closed" role="tablist" aria-orientation="vertical">
     <div class="thumb" [style.text-align]="navState === NavState.SemiOpen ? 'center' : 'right'"
-    [attr.aria-label]="uiService.label('Toggle side navigation' + '_thumb')">&#9776;</div>
+      [attr.aria-label]="uiService.label(toggleTooltip + '_thumb')">&#9776;</div>
     @for (context of contexts; track context) {
-      <app-context [context]="context" [caption]="getCaption(context)"
-        [title]="getTitle(context)">
+      <app-context [context]="context" [caption]="getCaption(context)" [title]="getTitle(context)">
       </app-context>
     }
   </div>
@@ -21,8 +20,7 @@
       </header>
     }
     @if (selectedContext) {
-      <header class="caption"
-        [title]="navState !== NavState.Open ? getTitle(selectedContext) : ''"
+      <header class="caption" [title]="navState !== NavState.Open ? getTitle(selectedContext) : ''"
         [attr.aria-label]="uiService.label('Selected context')">
         <h1 [class.semi-open]="navState === NavState.SemiOpen">
           {{ getCaption(selectedContext) }}

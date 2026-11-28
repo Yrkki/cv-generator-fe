@@ -121,7 +121,7 @@ export class StringExService {
    *
    * @returns The glyph.
    */
-  static glyph(value: string): string { return StringExService.acronym(value).slice(void 0, 2); }
+  static glyph(value: string): string { return StringExService.acronym(value).slice(void 0, 3); }
 
   /**
    * Shortens a long caption.

@@ -67,7 +67,7 @@ describe('StringExService', () => {
   });
 
   it('should convert to glyph properly', () => {
-    expect(StringExService.glyph('abc def ghi')).toEqual('AD');
+    expect(StringExService.glyph('abc def ghi')).toEqual('ADG');
   });
 
   it('should shorten properly', () => {

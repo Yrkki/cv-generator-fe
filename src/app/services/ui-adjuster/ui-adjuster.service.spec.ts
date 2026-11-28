@@ -41,6 +41,13 @@ describe('UiAdjusterService', () => {
     expect(ui['toolbar collapsed'].text).toBe('◁');
   });
 
+  it('should strip trailing colons for use in tooltips', () => {
+    expect(UiAdjusterService.stripTrailingColon('Download settings:')).toBe('Download settings');
+    expect(UiAdjusterService.stripTrailingColon('Upload settings:')).toBe('Upload settings');
+    expect(UiAdjusterService.stripTrailingColon('No colon')).toBe('No colon');
+    expect(UiAdjusterService.stripTrailingColon('mid:colon')).toBe('mid:colon');
+  });
+
   it('should replace an older backend text and keep the other entries', () => {
     const ui = new Ui();
     ui['Mode'] = { text: 'mode' };
