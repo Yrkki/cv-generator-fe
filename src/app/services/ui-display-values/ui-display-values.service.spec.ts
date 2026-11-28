@@ -46,17 +46,16 @@ describe('UiDisplayValuesService', () => {
       });
   });
 
-  it('should refresh display values after the UI shim is applied to loaded UI data', () => {
-    const initialDisplayValues = service.displayValues;
-    expect(initialDisplayValues.get(ToggleKind.Context)).toBe('context switcher');
-    expect(initialDisplayValues.get(ToggleKind.Responsive)).toBe('responsive');
-
+  it('should read updated UI values without replacing the UI model', () => {
     const loadedUi = Object.assign(new Ui(), { context: { text: 'context' } });
     TestBed.inject(UiAdjusterService).adjustUi(loadedUi);
     TestBed.inject(EntitiesModel).ui = loadedUi;
 
-    expect(service.displayValues).not.toBe(initialDisplayValues);
     expect(service.displayValues.get(ToggleKind.Context)).toBe('context switcher');
     expect(service.displayValues.get(ToggleKind.Responsive)).toBe('responsive mode');
+
+    Object.assign(loadedUi, { context: { text: 'updated context switcher' } });
+
+    expect(service.displayValues.get(ToggleKind.Context)).toBe('updated context switcher');
   });
 });

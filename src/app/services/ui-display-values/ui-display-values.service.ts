@@ -25,20 +25,10 @@ import { UiService } from '../ui/ui.service';
   providedIn: 'root'
 })
 export class UiDisplayValuesService {
-  /** UI object used to build the cached display values. */
-  private cachedUi?: object;
-
-  /** Cached display values for the current UI object. */
-  private cachedDisplayValues?: ReadonlyMap<ToggleKind, string>;
-
-  /** Display values, refreshed when the loaded UI model is replaced. */
+  /** Display values built from the current UI data. */
   public get displayValues(): ReadonlyMap<ToggleKind, string> {
-    if (this.cachedUi !== this.uiService.ui || !this.cachedDisplayValues) {
-      this.cachedUi = this.uiService.ui;
-      this.cachedDisplayValues = this.createDisplayValues();
-    }
-
-    return this.cachedDisplayValues;
+    // Rebuilds display values from the current UI data on each access to keep adjusted texts current
+    return this.createDisplayValues();
   }
 
   /**
@@ -52,7 +42,8 @@ export class UiDisplayValuesService {
   ) { }
 
   /**
-   * Builds display values from the current UI data.
+   * Builds display values from the current UI data on each access to keep adjusted texts current.
+   * If profiling shows map creation is costly, cache the result and invalidate it on dataChanged$.
    *
    * @returns The display values keyed by toggle kind.
    */
