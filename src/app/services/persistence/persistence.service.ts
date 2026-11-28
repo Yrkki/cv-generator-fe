@@ -16,6 +16,7 @@
 import { Injectable } from '@angular/core';
 import { EntitiesModel } from '../../model/entities/entities.model';
 import { StorageMechanism as Storage } from './storage';
+import { UiDisplayValuesService } from '../ui-display-values/ui-display-values.service';
 
 /**
  * A persistence service.
@@ -29,9 +30,11 @@ export class PersistenceService extends Storage {
    * ~constructor
    *
    * @param entitiesModel The entities model injected dependency.
+   * @param uiDisplayValuesService The shared UI display values injected dependency.
    */
   constructor(
     public readonly entitiesModel: EntitiesModel,
+    public readonly uiDisplayValuesService: UiDisplayValuesService,
   ) {
     super();
   }

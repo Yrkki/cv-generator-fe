@@ -24,7 +24,6 @@ import { TruncatorService } from './truncator.service';
 import { TruncatorServiceFactory } from '../../factories/truncator/truncator.service.factory';
 import { TruncatorKind } from '../../enums/truncator-kind.enum';
 
-import { ToggleService } from '../../services/toggle/toggle.service';
 import { PersistenceService } from '../../services/persistence/persistence.service';
 
 // eslint-disable-next-line max-lines-per-function
@@ -47,7 +46,7 @@ describe('TruncatorService', () => {
     });
     TruncatorServiceFactory.TruncatorKindValues.forEach((truncatorKind) => {
       truncatorService[TruncatorKind[truncatorKind]] = TestBed.inject(TruncatorServiceFactory.InjectionToken(truncatorKind,
-        persistenceService = TestBed.inject(PersistenceService)
+        persistenceService = TestBed.inject(PersistenceService),
       ));
     });
   });
@@ -141,7 +140,7 @@ describe('TruncatorService', () => {
       readAll = service.focusThreshold.persistenceName;
       readAll = service.focusThreshold.displayValue;
       readAll = service.focusThreshold.propertyName;
-      ToggleService.displayValues.get = () => undefined;
+      service.persistenceService.uiDisplayValuesService.displayValues.get = () => undefined;
       readAll = service.focusThreshold.displayValue;
       expect(service).toBeTruthy();
     });
@@ -154,7 +153,7 @@ describe('TruncatorService', () => {
       readAll = service.tagCloudEmphasis.truncatorKind;
       readAll = service.tagCloudEmphasis.persistenceName;
       readAll = service.tagCloudEmphasis.displayValue;
-      ToggleService.displayValues.get = () => undefined;
+      service.persistenceService.uiDisplayValuesService.displayValues.get = () => undefined;
       readAll = service.tagCloudEmphasis.displayValue;
       expect(service).toBeTruthy();
     });

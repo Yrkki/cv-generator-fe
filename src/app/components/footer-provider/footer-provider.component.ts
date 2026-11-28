@@ -19,7 +19,6 @@ import { PortfolioService } from '../../services/portfolio/portfolio.service';
 import { InputService } from '../../services/input/input.service';
 import { UiService } from '../../services/ui/ui.service';
 import { PersistenceService } from '../../services/persistence/persistence.service';
-import { ToggleService } from '../../services/toggle/toggle.service';
 import { ToggleKind } from '../../enums/toggle-kind.enum';
 
 /**
@@ -48,7 +47,9 @@ export class FooterProviderComponent {
   public get key() { return 'Footer'; }
 
   /** The spaced out persistence key, e.g. 'Pipeline spaced out': the same as the spaced out toggle's. */
-  public get spacedOutKey() { return [this.key, ToggleService.displayValues.get(ToggleKind.SpacedOut)].join(' '); }
+  public get spacedOutKey() {
+    return [this.key, this.persistenceService.uiDisplayValuesService.displayValues.get(ToggleKind.SpacedOut)].join(' ');
+  }
 
   /**
    * Constructs the FooterProvider component.

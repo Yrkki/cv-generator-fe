@@ -19,6 +19,7 @@ import { ToggleKind } from '../../enums/toggle-kind.enum';
 
 import { PersistenceService } from '../../services/persistence/persistence.service';
 import { ToolbarService } from '../toolbar/toolbar.service';
+import { UiDisplayValuesService } from '../ui-display-values/ui-display-values.service';
 
 /**
  * A toggle service.
@@ -27,25 +28,10 @@ import { ToolbarService } from '../toolbar/toolbar.service';
   providedIn: 'root'
 })
 export class ToggleService {
-  /** Display values */
-  public static readonly displayValues: ReadonlyMap<ToggleKind, string> = new Map([
-    [ToggleKind.InstantSearch, 'instant search'],
-    [ToggleKind.ContentColumns, 'content columns'],
-    [ToggleKind.LayoutColumns, 'layout columns'],
-    [ToggleKind.FocusThreshold, 'focus threshold'],
-    [ToggleKind.TagCloudEmphasis, 'tag cloud emphasis'],
-    // [ToggleKind.Responsive, 'responsive'],
-    [ToggleKind.Responsive, 'responsive mode'],
-    [ToggleKind.Context, 'context switcher'],
-    [ToggleKind.Pagination, 'pagination'],
-    [ToggleKind.Tinted, 'tinted'],
-    [ToggleKind.Microprinted, 'microprinted'],
-    [ToggleKind.Captions, 'captions'],
-    [ToggleKind.Decorations, 'decorations'],
-    [ToggleKind.SpacedOut, 'spaced out'],
-    [ToggleKind.EditMode, 'edit mode'],
-    [ToggleKind.ToolbarCollapsed, 'toolbar collapsed'],
-  ]);
+  /** Display values delegate. */
+  public get displayValues(): ReadonlyMap<ToggleKind, string> {
+    return this.uiDisplayValuesService.displayValues;
+  }
 
   /** Captions getter. */
   public get captions() {
@@ -70,16 +56,18 @@ export class ToggleService {
    *
    * @param persistenceService The persistence service injected dependency.
    * @param toolbarService The toolbar service injected dependency, which hosts the change notification service.
+   * @param uiDisplayValuesService The shared UI display values injected dependency.
    */
   constructor(
     public readonly persistenceService: PersistenceService,
     public readonly toolbarService: ToolbarService,
+    public readonly uiDisplayValuesService: UiDisplayValuesService,
   ) {
   }
 
   /** Display value. */
   public displayValue(toggleKind: ToggleKind): string {
-    return ToggleService.displayValues.get(toggleKind) ?? '';
+    return this.displayValues.get(toggleKind) ?? '';
   }
 
   /** Whether property is shared. */

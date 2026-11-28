@@ -13,7 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
-import { Component, ViewChild, ElementRef, AfterViewInit, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, ViewChild, ElementRef, AfterViewInit, Output, inject } from '@angular/core';
 
 import { Context } from '../../interfaces/context/context';
 import { NavState } from '../../enums/nav-state';
@@ -22,8 +22,8 @@ import { ContextService } from '../../services/context/context.service';
 import { InputService } from '../../services/input/input.service';
 import { UiService } from '../../services/ui/ui.service';
 import { PersistenceService } from '../../services/persistence/persistence.service';
-import { ToggleService } from '../../services/toggle/toggle.service';
 import { ToggleKind } from '../../enums/toggle-kind.enum';
+import { ChangeNotificationService } from '../../services/change-notification/change-notification.service';
 
 /**
  * Context switcher "nav" component
@@ -38,6 +38,10 @@ import { ToggleKind } from '../../enums/toggle-kind.enum';
 export class ContextSwitcherComponent implements AfterViewInit {
   /** Sidenav element. */
   @ViewChild('sidenav') sidenav!: ElementRef<HTMLDivElement>;
+
+  /** Refreshes the component when asynchronously loaded UI data changes. */
+  private readonly changedSubscription = this.changeNotificationService
+    .markForCheckOnChanged(inject(ChangeDetectorRef), inject(DestroyRef));
 
   /** Nav state persistence key. */
   public readonly navStatePersistenceKey = 'navState';
@@ -84,12 +88,14 @@ export class ContextSwitcherComponent implements AfterViewInit {
    * @param inputService The input service injected dependency.
    * @param uiService The ui service injected dependency.
    * @param persistenceService The persistence service injected dependency.
+   * @param changeNotificationService The change notification service injected dependency.
    */
   constructor(
     public readonly contextService: ContextService,
     public readonly uiService: UiService,
     public readonly inputService: InputService,
     public readonly persistenceService: PersistenceService,
+    public readonly changeNotificationService: ChangeNotificationService,
   ) { }
 
   /** Initialization */
@@ -105,10 +111,10 @@ export class ContextSwitcherComponent implements AfterViewInit {
   }
 
   /** Gets the context display value. */
-  public get contextDisplayValue() { return ToggleService.displayValues.get(ToggleKind.Context) ?? ''; }
+  public get contextDisplayValue() { return this.persistenceService.uiDisplayValuesService.displayValues.get(ToggleKind.Context) ?? ''; }
 
   /** Gets the tooltip. */
-  public get toggleTooltip() { return 'Toggle ' + this.contextDisplayValue; }
+  public get toggleTooltip() { return `${this.uiService.uiText('Cycle')} ${this.contextDisplayValue}`; }
 
   /** Get context caption delegate. */
   public getCaption(item: Context) { return this.contextService.getCaption(item); }

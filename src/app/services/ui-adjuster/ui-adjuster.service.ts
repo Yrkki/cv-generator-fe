@@ -35,9 +35,11 @@ import { Ui } from '../../classes/ui/ui';
 })
 export class UiAdjusterService {
   /** The UI texts the backend does not provide yet, by UI entry key. */
-  private static readonly texts: Readonly<Record<string, string>> = {
+  private readonly texts: Readonly<Record<string, string>> = {
     // the toggle state descriptions (the tooltips and the accessible names)
+    context: 'context switcher',
     responsive: 'responsive mode',
+    cycle: 'cycle',
     'spaced out': 'spaced out',
     // the tag cloud display mode multi-toggle: the backend text is 'mode'
     Mode: 'display mode',
@@ -54,8 +56,8 @@ export class UiAdjusterService {
    *
    * @param ui The UI.
    */
-  public static adjustUi(ui: Ui) {
-    for (const [key, text] of Object.entries(UiAdjusterService.texts)) {
+  public adjustUi(ui: Ui) {
+    for (const [key, text] of Object.entries(this.texts)) {
       ui[key] = { ...ui[key], text };
     }
   }
@@ -67,7 +69,7 @@ export class UiAdjusterService {
    * @param text The text to strip.
    * @returns The text without a trailing colon and any surrounding whitespace it left behind.
    */
-  public static stripTrailingColon(text: string): string {
+  public stripTrailingColon(text: string): string {
     return text.replace(/:$/, '').trimEnd();
   }
 }

@@ -33,8 +33,10 @@ describe('UiAdjusterService', () => {
 
   it('should add the texts the backend does not provide yet', () => {
     const ui = new Ui();
-    UiAdjusterService.adjustUi(ui);
+    service.adjustUi(ui);
+    expect(ui.context.text).toBe('context switcher');
     expect(ui['responsive'].text).toBe('responsive mode');
+    expect(ui['cycle'].text).toBe('cycle');
     expect(ui['spaced out'].text).toBe('spaced out');
     expect(ui['Mode'].text).toBe('display mode');
     expect(ui['classify'].text).toBe('classify');
@@ -42,17 +44,17 @@ describe('UiAdjusterService', () => {
   });
 
   it('should strip trailing colons for use in tooltips', () => {
-    expect(UiAdjusterService.stripTrailingColon('Download settings:')).toBe('Download settings');
-    expect(UiAdjusterService.stripTrailingColon('Upload settings:')).toBe('Upload settings');
-    expect(UiAdjusterService.stripTrailingColon('No colon')).toBe('No colon');
-    expect(UiAdjusterService.stripTrailingColon('mid:colon')).toBe('mid:colon');
+    expect(service.stripTrailingColon('Download settings:')).toBe('Download settings');
+    expect(service.stripTrailingColon('Upload settings:')).toBe('Upload settings');
+    expect(service.stripTrailingColon('No colon')).toBe('No colon');
+    expect(service.stripTrailingColon('mid:colon')).toBe('mid:colon');
   });
 
   it('should replace an older backend text and keep the other entries', () => {
     const ui = new Ui();
     ui['Mode'] = { text: 'mode' };
     ui['chart'] = { text: 'chart' };
-    UiAdjusterService.adjustUi(ui);
+    service.adjustUi(ui);
     expect(ui['Mode'].text).toBe('display mode');
     expect(ui['chart'].text).toBe('chart');
   });

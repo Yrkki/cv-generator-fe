@@ -7,6 +7,7 @@ import { EntitiesModel } from '../../model/entities/entities.model';
 import { ImageService } from '../../services/image/image.service';
 import { LocalizationService } from '../../services/localization/localization.service';
 import { StringExService } from '../../services/string-ex/string-ex.service';
+import { UiAdjusterService } from '../../services/ui-adjuster/ui-adjuster.service';
 
 /**
  * Location reload dependency injection token.
@@ -56,11 +57,13 @@ export class UiService {
    * @param localizationService The localization service injected dependency.
    * @param entitiesModel The entities model injected dependency.
    * @param locationReloadToken The location reload token injected dependency.
+   * @param uiAdjusterService The UI adjuster service injected dependency.
    */
   constructor(
     public readonly imageService: ImageService,
     public readonly localizationService: LocalizationService,
     private readonly entitiesModel: EntitiesModel,
+    public readonly uiAdjusterService: UiAdjusterService,
     @Inject(locationReloadToken) private locationReload: () => void
   ) {
   }

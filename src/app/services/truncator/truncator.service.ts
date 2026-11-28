@@ -18,7 +18,6 @@ import { Injectable } from '@angular/core';
 import { ToggleKind } from '../../enums/toggle-kind.enum';
 import { TruncatorKind } from '../../enums/truncator-kind.enum';
 
-import { ToggleService } from '../../services/toggle/toggle.service';
 import { PersistenceService } from '../persistence/persistence.service';
 import { StringExService } from '../string-ex/string-ex.service';
 
@@ -53,12 +52,14 @@ export class TruncatorService {
       default: defaultValue,
       /** Entity key getter. */
       entityKey: this.entityKey,
+      /** Persistence service getter. */
+      persistenceService: this.persistenceService,
       // /** Persistence name getter. */
       // get persistenceName() { return `${TruncatorKind[this.truncatorKind]}${this.propertyName}`; },
       /** Persistence name getter: the long key, e.g. 'Curriculum Vitae focus threshold', 'Project Summary tag cloud emphasis', etc. */
       get persistenceName() { return `${this.entityKey} ${this.displayValue}`; },
       /** Display value getter. */
-      get displayValue() { return ToggleService.displayValues.get(toggleKind) ?? ''; },
+      get displayValue() { return this.persistenceService.uiDisplayValuesService.displayValues.get(toggleKind) ?? ''; },
       /** Property name getter. */
       get propertyName() { return StringExService.toPascalCase(this.displayValue); },
     };

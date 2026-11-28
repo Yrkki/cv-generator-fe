@@ -42,7 +42,7 @@ describe('ToggleService', () => {
     expect(() => {
       let readAll;
 
-      readAll = ToggleService.displayValues;
+      readAll = service.displayValues;
       readAll = service.captions;
       readAll = service.decorations;
       readAll = service.toggleKindValues;

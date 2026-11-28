@@ -23,7 +23,6 @@ import { UiService } from '../../services/ui/ui.service';
 import { PersistenceService } from '../../services/persistence/persistence.service';
 
 import { ToggleKind } from '../../enums/toggle-kind.enum';
-import { ToggleService } from '../../services/toggle/toggle.service';
 
 /**
  * SearchProvider component
@@ -48,7 +47,9 @@ export class SearchProviderComponent {
   public get decorations() { return this.portfolioService.toolbarService.decorations; }
 
   /** Instant search persistence key, shared by all the search boxes and their toggles: 'instant search'. */
-  private get instantSearchPersistenceName() { return ToggleService.displayValues.get(ToggleKind.InstantSearch) ?? ''; }
+  private get instantSearchPersistenceName() {
+    return this.persistenceService.uiDisplayValuesService.displayValues.get(ToggleKind.InstantSearch) ?? '';
+  }
 
   /** Instant search toggle getter. */
   public get InstantSearch() {

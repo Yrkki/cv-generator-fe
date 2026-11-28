@@ -17,7 +17,6 @@ import { ChangeDetectorRef, DestroyRef, Directive, Input, inject } from '@angula
 import { ToggleContext } from '../../interfaces/toggle/toggle-context';
 import { ToggleService } from '../../services/toggle/toggle.service';
 import { StringExService } from '../../services/string-ex/string-ex.service';
-import { UiAdjusterService } from '../../services/ui-adjuster/ui-adjuster.service';
 import { UiService } from '../../services/ui/ui.service';
 /**
  * Toggle provider. The shared base of the checkbox slider (toggle) and the radio slider (multi-toggle):
@@ -68,7 +67,7 @@ export abstract class ToggleProvider {
    * @returns The tooltip.
    */
   public tooltipOf(key: string, entityKey = this.entityKey) {
-    const text = UiAdjusterService.stripTrailingColon(this.uiService.uiText(key));
+    const text = this.uiService.uiAdjusterService.stripTrailingColon(this.uiService.uiText(key));
     const prefix = entityKey ? (this.uiService.sectionText(entityKey) || this.uiService.uiText(entityKey)) : '';
     return StringExService.capitalize(prefix ? `${prefix} ${text}` : text);
   }
