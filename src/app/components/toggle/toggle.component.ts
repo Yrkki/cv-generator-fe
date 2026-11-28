@@ -24,7 +24,7 @@ import { PersistenceService } from '../../services/persistence/persistence.servi
 
 import { ResponsiveChangedEvent } from '../../interfaces/events/responsive-changed-event';
 import { Indexable } from '../../interfaces/indexable';
-import { ToggleProvider } from '../../classes/toggle/toggle-provider';
+import { ToggleProvider } from '../../components/toggle-provider/toggle-provider';
 
 /**
  * ~extends {@link ToggleProvider}

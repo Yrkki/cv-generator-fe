@@ -21,7 +21,7 @@ import { PortfolioService } from '../../services/portfolio/portfolio.service';
 import { InputService } from '../../services/input/input.service';
 import { UiService } from '../../services/ui/ui.service';
 import { ToggleService } from '../../services/toggle/toggle.service';
-import { ToggleProvider } from '../../classes/toggle/toggle-provider';
+import { ToggleProvider } from '../../components/toggle-provider/toggle-provider';
 
 /**
  * ~extends {@link ToggleProvider}
