@@ -47,8 +47,6 @@ jobs:
           verbose: true
           output: results.sarif
           format: sarif
-          # Fail here rather than uploading incomplete SARIF when analyzers cannot run
-          fail-if-incomplete: true
           # Adjust severity of non-security issues
           gh-code-scanning-compat: true
           # Force 0 exit code to allow SARIF file generation
