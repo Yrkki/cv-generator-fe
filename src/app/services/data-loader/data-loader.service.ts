@@ -70,8 +70,7 @@ export class DataLoaderService {
 * Load data
 */
   public LoadData() {
-    // removable-obsolete: zoneless; dataChanged$ after each load triggers the targeted markForCheck() refreshes
-    // setTimeout(() => {
+    // dataChanged$ after each load triggers the targeted markForCheck() refreshes
     this.getUi();
     this.getEntities();
     this.getOntology();
@@ -87,8 +86,6 @@ export class DataLoaderService {
     this.getGeneralTimeline();
 
     this.chartService.initColors();
-    // removable-obsolete (end)
-    // });
   }
 
   /** Loads the CV. */

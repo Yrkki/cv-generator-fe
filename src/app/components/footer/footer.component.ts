@@ -100,15 +100,13 @@ export class FooterComponent extends FooterProviderComponent implements AfterVie
 
   /** Initialization */
   ngAfterViewInit() {
-    // removable-obsolete: zoneless; lazy count, getVersion() markForCheck() and restoreToggle() cover Initialize()
-    // setTimeout(() => this.Initialize());
+    // lazy count, getVersion() markForCheck() and restoreToggle() cover Initialize()
     this.Initialize();
   }
 
   /** Initialization */
   Initialize() {
-    // removable-obsolete: zoneless; the footer count is lazy (EntitiesService.registerLazyCount), no NG0100
-    // setTimeout(() => this.portfolioService.model.countCache[this.key] = this.LeavesCount);
+    // the footer count is lazy (EntitiesService.registerLazyCount), no NG0100
     this.portfolioService.toolbarService.changeNotificationService.dataChanged$.next();
 
     this.getVersion();

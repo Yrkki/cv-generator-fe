@@ -110,8 +110,7 @@ export class GeolocationComponent implements AfterViewInit {
 
   /** Initialization */
   ngAfterViewInit(): void {
-    // removable-obsolete: zoneless; onGetGeolocation() calls markForCheck()
-    // setTimeout(() => this.getGeolocation());
+    // onGetGeolocation() calls markForCheck()
     this.getGeolocation();
   }
 

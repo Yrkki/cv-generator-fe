@@ -102,12 +102,9 @@ export class GeneralTimelineComponent implements OnInit, AfterViewInit, OnDestro
 
   /** Initialization */
   ngAfterViewInit() {
-    // removable-obsolete: zoneless; the canvas @ViewChild setter redraws via afterNextRender when the canvas appears
-    // setTimeout(() => {
-      this.persistenceService.restoreToggle(document, this.key);
-      this.drawGeneralTimeline();
-    // removable-obsolete (end)
-    // });
+    // the canvas @ViewChild setter redraws via afterNextRender when the canvas appears
+    this.persistenceService.restoreToggle(document, this.key);
+    this.drawGeneralTimeline();
   }
 
   /** Search token changed event handler. */

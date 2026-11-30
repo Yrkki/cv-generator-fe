@@ -76,8 +76,7 @@ export class NavigationComponent implements AfterViewInit {
 
   /** Initialization */
   ngAfterViewInit() {
-    // removable-obsolete: zoneless; restoreToggle() runs here, late data refreshes via markForCheckOnChanged()
-    // setTimeout(() => this.Initialize());
+    // restoreToggle() runs here, late data refreshes via markForCheckOnChanged()
     this.Initialize();
   }
 
