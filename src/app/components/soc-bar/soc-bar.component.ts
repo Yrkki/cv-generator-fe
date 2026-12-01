@@ -13,9 +13,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
-import { Component, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, Input, inject } from '@angular/core';
 import { UiService } from '../../services/ui/ui.service';
 import { StringExService } from '../../services/string-ex/string-ex.service';
+import { ChangeNotificationService } from '../../services/change-notification/change-notification.service';
 
 /**
  * Socilal networks bar component
@@ -29,6 +30,10 @@ import { StringExService } from '../../services/string-ex/string-ex.service';
 export class SocBarComponent {
   /** The bar type. */
   @Input() barTypeCorporate = false;
+
+  /** Refreshes the view when loaded data changes. */
+  private readonly changedSubscription = inject(ChangeNotificationService)
+    .markForCheckOnChanged(inject(ChangeDetectorRef), inject(DestroyRef));
 
   /** Formatted address */
   private get address() { return this.uiService.uiText('Address'); }

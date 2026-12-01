@@ -13,7 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { PortfolioService } from '../../services/portfolio/portfolio.service';
 import { UiService } from '../../services/ui/ui.service';
 import { DataLoaderService } from '../../services/data-loader/data-loader.service';
@@ -42,6 +42,10 @@ export class WebpageComponent implements OnInit {
 
   /** UI delegate. */
   public get ui() { return this.portfolioService.model.ui; }
+
+  /** Refreshes the view when loaded data changes. */
+  private readonly changedSubscription = this.portfolioService.toolbarService.changeNotificationService
+    .markForCheckOnChanged(inject(ChangeDetectorRef), inject(DestroyRef));
 
   /**
    * Constructs the personal webpage component.

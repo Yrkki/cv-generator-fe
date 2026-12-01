@@ -77,4 +77,21 @@ describe('CorporateComponent', () => {
       readAll = component.setTitle('CV Generator');
     }).not.toThrow();
   });
+
+  it('should refresh labels when data changes', async () => {
+    const ui = component.portfolioService.model.ui;
+    ui['Corporate Company name'] = { text: 'Updated corporate name' };
+    ui['Corporate 30 key'] = { text: 'Updated corporate label' };
+    ui['Corporate Phone'] = { text: '5550100' };
+    ui['Corporate Web'] = { text: 'https://updated.example' };
+
+    component.portfolioService.toolbarService.changeNotificationService.dataChanged$.next();
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('h1').textContent.trim()).toBe('Updated corporate name');
+    expect(fixture.nativeElement.textContent).toContain('Updated corporate label');
+    const links = Array.from(fixture.nativeElement.querySelectorAll('a'));
+    expect(links.some((link) => link.getAttribute('href') === 'tel:5550100')).toBe(true);
+    expect(links.some((link) => link.getAttribute('href') === 'https://updated.example')).toBe(true);
+  });
 });
