@@ -28,6 +28,9 @@ import { PlotData } from 'plotly.js';
   providedIn: 'root'
 })
 export class MapService {
+  /** Target width-to-height ratio for the Robinson world map. */
+  public readonly mapAspectRatio = 1.97;
+
   /** The layout */
   private get layout() {
     return {

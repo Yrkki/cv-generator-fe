@@ -15,7 +15,7 @@
 //
 // eslint-disable-next-line no-redeclare
 /*global globalThis*/
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
@@ -107,6 +107,20 @@ describe('MapComponent', () => {
     }).not.toThrow();
   });
 
+  it('should size the map using its configured aspect ratio', () => {
+    const resize = vi.fn();
+    const graph = document.createElement('div');
+    debugComponent.plotly = { Plots: { resize } };
+    debugComponent.plotReady = true;
+    component.mapHTMLElement = graph;
+    Object.defineProperty(component.map?.nativeElement, 'clientWidth', { configurable: true, value: 960 });
+
+    component.onResize();
+
+    expect(parseFloat(graph.style.height)).toBeCloseTo(960 / debugComponent.mapService.mapAspectRatio, 2);
+    expect(resize).toHaveBeenCalledWith(graph);
+  });
+
   it('should check onBeforePrint', () => {
     expect(() => {
       // globalThis.print();
@@ -130,6 +144,7 @@ describe('MapComponent', () => {
       readAll = debugComponent.onSearchTokenChanged();
 
       readAll = debugComponent.purgeOldMap();
+      readAll = debugComponent.plotMap();
       readAll = component.drawMap();
       if (component.map) {
         component.map.nativeElement = undefined;

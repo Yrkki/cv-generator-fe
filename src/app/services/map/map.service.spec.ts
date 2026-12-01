@@ -43,7 +43,12 @@ describe('MapService', () => {
       let readAll;
       readAll = service.countriesVisited;
       readAll = service.entity;
+      readAll = service.mapAspectRatio;
     }).not.toThrow();
+  });
+
+  it('should expose the target map aspect ratio', () => {
+    expect(service.mapAspectRatio).toBe(1.97);
   });
 
   it('should check public interface methods', () => {

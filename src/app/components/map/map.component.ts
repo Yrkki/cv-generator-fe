@@ -57,6 +57,10 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit {
 
   /** Observes map container changes that do not trigger a window resize. */
   private resizeObserver?: ResizeObserver;
+  /** Last width handled by the resize observer. */
+  private lastObservedWidth?: number;
+  /** Whether Plotly has finished initializing the current graph element. */
+  private plotReady = false;
 
   /** The resize host listener */
   @HostListener('window:resize') onResize() { this.resize(); }
@@ -90,7 +94,11 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit {
   ngAfterViewInit() {
     const mapContainer = this.map?.nativeElement as HTMLDivElement | undefined;
     if (mapContainer && typeof ResizeObserver !== 'undefined') {
-      this.resizeObserver = new ResizeObserver(() => this.resize());
+      this.resizeObserver = new ResizeObserver(([entry]) => {
+        const width = (entry.target as HTMLElement).clientWidth;
+        if (width === this.lastObservedWidth) { return; }
+        this.resize();
+      });
       this.resizeObserver.observe(mapContainer);
     }
 
@@ -140,23 +148,36 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit {
 
   /** The resize event handler */
   private resize() {
-    if (this.mapHTMLElement) {
-      this.plotly?.Plots.resize(this.mapHTMLElement);
-    }
+    const mapHTMLElement = this.mapHTMLElement;
+    const width = this.updateMapHeight();
+    if (width <= 0 || !this.plotReady || !mapHTMLElement) { return; }
+
+    this.plotly?.Plots.resize(mapHTMLElement);
   }
 
-  /**
-   * Draws a map.
-   *
-   * @param entity The entity. Optional.
-   * @param frequencies The frequencies. Optional.
-   * @param countriesVisited The countries visited. Optional.
-   */
+  /** Sets the graph height from its available width and map aspect ratio. */
+  private updateMapHeight(): number {
+    const mapContainer = this.map?.nativeElement as HTMLDivElement | undefined;
+    const width = mapContainer?.clientWidth ?? 0;
+    if (!this.mapHTMLElement || width <= 0) { return 0; }
+
+    this.lastObservedWidth = width;
+    this.mapHTMLElement.style.height = `${width / this.mapService.mapAspectRatio}px`;
+    return width;
+  }
+
+  /** Draws a map. */
   public async drawMap() {
     // get map container
     const mapContainer = this.map?.nativeElement;
     if (!mapContainer) { return; }
 
+    // plot map
+    await this.plotMap();
+  }
+
+  /** Plot map. */
+  private async plotMap() {
     // ensure entity
     const entity = this.mapService.entity;
     if (!entity) { return; }
@@ -169,10 +190,13 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit {
     const countriesVisited = this.mapService.countriesVisited;
     if (!countriesVisited) { return; }
 
-    // plot map
+    // plot and resize map
     const { data, layout } = this.mapService.prepareMap(frequenciesClone, countriesVisited);
     await this.purgeOldMap();
-    await this.plot(mapContainer, data as unknown as Partial<PlotData>[], layout as unknown as Partial<Layout>);
+    if (!this.mapHTMLElement) { return; }
+    this.updateMapHeight();
+    await this.plot(this.mapHTMLElement, data as unknown as Partial<PlotData>[], layout as unknown as Partial<Layout>);
+    this.plotReady = true;
     this.resize();
   }
 
@@ -189,7 +213,7 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit {
     const drawPlot = plotlyObj
       .newPlot
       ?? plotlyObj.react;
-    await drawPlot(mapContainer, data, layout, { showLink: false });
+    await drawPlot(mapContainer, data, layout, { showLink: false, responsive: true });
   }
 
   /** Purge old map. */
@@ -199,11 +223,13 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit {
     if (!mapContainer) { return; }
 
     mapContainer.innerHTML = '';
+    this.plotReady = false;
 
     // crate new map dom node
-    const map = document.createElement('div');
-    map.style.cssText = 'width: 100%; height: 250px';
-    this.mapHTMLElement = mapContainer.appendChild(map);
+    const plotContainer = document.createElement('div');
+    plotContainer.style.width = '100%';
+    this.mapHTMLElement = mapContainer.appendChild(plotContainer);
+    this.updateMapHeight();
     // logger.log('Debug: Map width: ', this.mapHTMLElement.clientWidth);
   }
 
