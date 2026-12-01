@@ -26,6 +26,8 @@ permissions:
 
 jobs:
   codacy-security-scan:
+    outputs:
+      sarif_chunks: ${{ steps.split-sarif.outputs.chunks }}
     permissions:
       contents: read # for actions/checkout to fetch code
       security-events: write # for github/codeql-action/upload-sarif to upload SARIF results
@@ -35,7 +37,7 @@ jobs:
     steps:
       # Checkout the repository to the GitHub Actions runner
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       # Execute Codacy Analysis CLI and generate a SARIF output with the security issues identified during the analysis
       - name: Run Codacy Analysis CLI
@@ -53,24 +55,63 @@ jobs:
           # This will handover control about PR rejection to the GitHub side
           max-allowed-issues: 2147483647
 
-      # Inject Tool Names into the SARIF Automation Details
-      - name: Post-process SARIF to set unique categories per run
+      - name: Split SARIF into GitHub-compatible chunks
+        id: split-sarif
         run: |
           node -e '
             const fs = require("fs");
             const sarif = JSON.parse(fs.readFileSync("results.sarif", "utf8"));
+            if (!Array.isArray(sarif.runs) || sarif.runs.length === 0) {
+              throw new Error("Codacy SARIF must contain at least one run.");
+            }
+            const chunkSize = 20;
+            const chunks = [];
             sarif.runs.forEach((run, index) => {
-              const toolName = (run.tool?.driver?.name || "tool").replace(/[^a-zA-Z0-0_-]/g, "-");
+              const toolName = (run.tool?.driver?.name || "tool").replace(/[^a-zA-Z0-9_-]/g, "-");
               run.automationDetails = run.automationDetails || {};
-              // Appending the index ensures complete uniqueness even if toolName repeats
               run.automationDetails.id = `codacy-${toolName}-${index + 1}`.toLowerCase();
             });
-            fs.writeFileSync("results-fixed.sarif", JSON.stringify(sarif, null, 2));
+            for (let offset = 0; offset < sarif.runs.length; offset += chunkSize) {
+              const chunk = Math.floor(offset / chunkSize) + 1;
+              const output = {
+                ...sarif,
+                runs: sarif.runs.slice(offset, offset + chunkSize)
+              };
+              fs.writeFileSync(`results-chunk-${chunk}.sarif`, JSON.stringify(output, null, 2));
+              chunks.push(String(chunk));
+            }
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `chunks=${JSON.stringify(chunks)}\n`);
           '
 
-      # Upload the SARIF file generated in the previous step
-      - name: Upload SARIF results file
-        uses: github/codeql-action/upload-sarif@v4
+      - name: Upload SARIF chunks as artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          sarif_file: results-fixed.sarif
-          category: codacy
+          name: codacy-sarif
+          path: results-chunk-*.sarif
+          if-no-files-found: error
+
+  upload-sarif:
+    needs: codacy-security-scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    strategy:
+      matrix:
+        chunk: ${{ fromJSON(needs.codacy-security-scan.outputs.sarif_chunks) }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - name: Download SARIF chunks
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: codacy-sarif
+          path: results
+
+      - name: Upload SARIF results file
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        with:
+          sarif_file: results/results-chunk-${{ matrix.chunk }}.sarif
+          category: codacy-${{ matrix.chunk }}
