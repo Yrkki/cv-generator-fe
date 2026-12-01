@@ -82,6 +82,11 @@ export class SpectrumComponent extends SpectrumProviderComponent implements OnIn
     .pipe(takeUntilDestroyed())
     .subscribe(() => this.scheduleChartDraw());
 
+  /** Redraws after settings update the chart canvas dimensions or visibility. */
+  private readonly settingsChangedSubscription = this.portfolioService.toolbarService.changeNotificationService.settingsChanged$
+    .pipe(takeUntilDestroyed())
+    .subscribe(() => this.scheduleChartDraw());
+
   /**
    * Constructs a Spectrum component.
    * ~constructor
@@ -146,7 +151,7 @@ export class SpectrumComponent extends SpectrumProviderComponent implements OnIn
   /** Search token changed event handler. */
   // tslint:disable-next-line: variable-name
   private onSearchTokenChanged(_value: string) {
-    this.drawFrequenciesChart('onSearchTokenChanged');
+    this.scheduleChartDraw();
   }
 
   /** Responsive toggled event handler. */

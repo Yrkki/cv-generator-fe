@@ -19,6 +19,7 @@
 /* eslint-disable max-lines */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { ElementRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TestingCommon } from '../../classes/testing-common/testing-common.spec';
 
@@ -100,6 +101,24 @@ describe('SpectrumComponent', () => {
     TestBed.inject(ChangeNotificationService).dataChanged$.next();
 
     expect(scheduleChartDraw).toHaveBeenCalled();
+  });
+
+  it('should redraw the chart after switching modes with responsive sizing off', async () => {
+    vi.spyOn(portfolioService, 'getFrequenciesCache').mockReturnValue([
+      ['category', { Count: 1, ShortLabel: 'category', Label: 'category' }]
+    ]);
+    component.canvas = new ElementRef(document.createElement('canvas'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const drawChart = vi.spyOn(component.chartService, 'drawChart');
+    drawChart.mockClear();
+    portfolioService.toolbarService.tagCloud = TagCloudDisplayMode.both;
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(portfolioService.toolbarService.responsive('Project Summary')).toBe(false);
+    expect(drawChart).toHaveBeenCalledWith(component.key, expect.any(Object));
   });
 
   it('should resize window', () => {
