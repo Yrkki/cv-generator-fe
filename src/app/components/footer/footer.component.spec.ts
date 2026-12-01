@@ -66,6 +66,17 @@ describe('FooterComponent', () => {
     }).not.toThrow();
   });
 
+  it('should restore the persisted collapsed state after data changes', () => {
+    const contentName = component.entities[component.key]?.content;
+    const contentElement = contentName ? document.getElementById(contentName) : null;
+    expect(contentElement).not.toBeNull();
+
+    component.persistenceService.setItem(component.key, JSON.stringify({ 'content-class': 'collapse' }));
+    component.portfolioService.toolbarService.changeNotificationService.dataChanged$.next();
+
+    expect(contentElement?.className).toBe('collapse');
+  });
+
   it('should check lifecycle hooks', () => {
     expect(() => {
       TestingCommon.checkLifecycleHooks(component);

@@ -15,7 +15,8 @@
 //
 // eslint-disable-next-line no-redeclare
 /*global globalThis*/
-import { Component, AfterViewInit, Input, ViewChildren, QueryList, ChangeDetectorRef, inject } from '@angular/core';
+import { Component, AfterViewInit, Input, ViewChildren, QueryList, ChangeDetectorRef, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { take } from 'rxjs/operators';
 
 import { FooterProviderComponent } from '../footer-provider/footer-provider.component';
@@ -74,6 +75,11 @@ export class FooterComponent extends FooterProviderComponent implements AfterVie
 
   /** The change detector. */
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
+  /** Reapplies the persisted section state after data refreshes. */
+  private readonly restoreToggleOnDataChangedSubscription = this.portfolioService.toolbarService
+    .changeNotificationService.dataChanged$
+    .pipe(takeUntilDestroyed(inject(DestroyRef)))
+    .subscribe(() => this.persistenceService.restoreToggle(document, this.key));
   
   /**
    * Constructs the Footer component.
