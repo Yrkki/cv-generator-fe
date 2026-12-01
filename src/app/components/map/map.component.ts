@@ -55,6 +55,9 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit {
   /** Search token subscription. */
   private searchTokenSubscription: Subscription | undefined;
 
+  /** Observes map container changes that do not trigger a window resize. */
+  private resizeObserver?: ResizeObserver;
+
   /** The resize host listener */
   @HostListener('window:resize') onResize() { this.resize(); }
   /** The beforeprint host listener */
@@ -78,10 +81,19 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit {
   /** Subscription */
   ngOnInit() { this.searchTokenSubscription = this.portfolioService.subscribe('ST', (m: string) => this.onSearchTokenChanged(m)); }
   /** Cleanup */
-  ngOnDestroy() { this.searchTokenSubscription?.unsubscribe(); }
+  ngOnDestroy() {
+    this.resizeObserver?.disconnect();
+    this.searchTokenSubscription?.unsubscribe();
+  }
 
   /** Initialization */
   ngAfterViewInit() {
+    const mapContainer = this.map?.nativeElement as HTMLDivElement | undefined;
+    if (mapContainer && typeof ResizeObserver !== 'undefined') {
+      this.resizeObserver = new ResizeObserver(() => this.resize());
+      this.resizeObserver.observe(mapContainer);
+    }
+
     this.initPlotly();
   }
 
@@ -161,6 +173,7 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit {
     const { data, layout } = this.mapService.prepareMap(frequenciesClone, countriesVisited);
     await this.purgeOldMap();
     await this.plot(mapContainer, data as unknown as Partial<PlotData>[], layout as unknown as Partial<Layout>);
+    this.resize();
   }
 
   /** Plot. */

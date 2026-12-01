@@ -17,7 +17,7 @@
 /*global globalThis*/
 /* eslint-disable max-statements */
 /* eslint-disable max-lines */
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TestingCommon } from '../../classes/testing-common/testing-common.spec';
@@ -41,6 +41,7 @@ import { TruncatorKind } from '../../enums/truncator-kind.enum';
 
 import { PersistenceService } from '../../services/persistence/persistence.service';
 import { UiService } from '../../services/ui/ui.service';
+import { ChangeNotificationService } from '../../services/change-notification/change-notification.service';
 
 // eslint-disable-next-line max-lines-per-function
 describe('SpectrumComponent', () => {
@@ -91,6 +92,14 @@ describe('SpectrumComponent', () => {
 
   it('should initialize', () => {
     expect(() => { component.Initialize(); }).not.toThrow();
+  });
+
+  it('should schedule a redraw after portfolio data changes', () => {
+    const scheduleChartDraw = vi.spyOn(debugComponent, 'scheduleChartDraw');
+
+    TestBed.inject(ChangeNotificationService).dataChanged$.next();
+
+    expect(scheduleChartDraw).toHaveBeenCalled();
   });
 
   it('should resize window', () => {

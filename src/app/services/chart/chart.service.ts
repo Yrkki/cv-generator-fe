@@ -66,14 +66,12 @@ export class ChartService {
    */
   public drawChart(chartType: string, chartConfiguration: any) {
     // console.log('Debug: drawChart: chartType:', chartType);
-    if (!this.chartModel.chartLoaded[chartType]) {
-      const ctx = this.loadChartContext(this.uiService.chartName(chartType));
-      // console.log('Debug: drawChart: ctx:', ctx);
-      if (typeof ctx !== 'undefined') {
-        // console.log('Debug: drawChart: chartConfiguration:', chartConfiguration);
-        this.createChart(ctx, chartConfiguration);
-        this.chartModel.chartLoaded[chartType] = true;
-      }
+    const ctx = this.loadChartContext(this.uiService.chartName(chartType));
+    // console.log('Debug: drawChart: ctx:', ctx);
+    if (typeof ctx !== 'undefined') {
+      // console.log('Debug: drawChart: chartConfiguration:', chartConfiguration);
+      this.createChart(ctx, chartConfiguration);
+      this.chartModel.chartLoaded[chartType] = true;
     }
   }
 

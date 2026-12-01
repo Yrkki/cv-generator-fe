@@ -14,7 +14,7 @@
 // limitations under the License.
 //
 import { HttpClientModule } from '@angular/common/http';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TestBed } from '@angular/core/testing';
 import { Chart, ChartConfiguration, TooltipItem } from 'chart.js';
@@ -130,6 +130,18 @@ describe('ChartService', () => {
         drawChart(chartType);
       });
     }).not.toThrow();
+  });
+
+  it('should redraw a loaded chart', () => {
+    const chartType = 'Language';
+    const ctx = {} as CanvasRenderingContext2D;
+    vi.spyOn(debugService, 'loadChartContext').mockReturnValue(ctx);
+    const createChartSpy = vi.spyOn(debugService, 'createChart').mockReturnValue({} as Chart);
+    service.chartModel.chartLoaded[chartType] = true;
+
+    service.drawChart(chartType, {});
+
+    expect(createChartSpy).toHaveBeenCalledOnce();
   });
 
   it('should draw Language chart', () => {

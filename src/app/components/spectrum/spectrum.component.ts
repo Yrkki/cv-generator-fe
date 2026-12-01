@@ -13,8 +13,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
-import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild, ElementRef, Inject } from '@angular/core';
+import {
+  Component, OnInit, OnDestroy, AfterViewInit, ViewChild, ElementRef, Inject, Injector, afterNextRender, inject
+} from '@angular/core';
 import { Subscription } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { SpectrumProviderComponent } from '../spectrum-provider/spectrum-provider.component';
 
@@ -47,8 +50,23 @@ import { ResponsiveChangedEvent } from '../../interfaces/events/responsive-chang
   styleUrls: ['./spectrum.component.scss']
 })
 export class SpectrumComponent extends SpectrumProviderComponent implements OnInit, OnDestroy, AfterViewInit {
+  /** The injector, used to schedule drawing after the next render. */
+  private readonly injector = inject(Injector);
+
+  /** Prevents duplicate draws scheduled during the same render. */
+  private redrawPending = false;
+
+  /** The chart element backing field. */
+  private canvasElement?: ElementRef;
+
   /** The chart element. */
-  @ViewChild('canvas') public canvas?: ElementRef;
+  public get canvas(): ElementRef | undefined { return this.canvasElement; }
+  /** Draws the chart after its conditional canvas appears. */
+  @ViewChild('canvas') public set canvas(value: ElementRef | undefined) {
+    if (value === this.canvasElement) { return; }
+    this.canvasElement = value;
+    if (value) { this.scheduleChartDraw(); }
+  }
 
   /** A clickable element. */
   @ViewChild('clickable') public clickable?: ElementRef;
@@ -58,6 +76,11 @@ export class SpectrumComponent extends SpectrumProviderComponent implements OnIn
 
   /** Responsive modelChanged subscription. */
   private responsiveModelChanged: Subscription | undefined;
+
+  /** Redraws the chart when portfolio data changes. */
+  private readonly dataChangedSubscription = this.portfolioService.toolbarService.changeNotificationService.dataChanged$
+    .pipe(takeUntilDestroyed())
+    .subscribe(() => this.scheduleChartDraw());
 
   /**
    * Constructs a Spectrum component.
@@ -107,7 +130,17 @@ export class SpectrumComponent extends SpectrumProviderComponent implements OnIn
       this.persistenceService.restoreToggle(document, this.key + ' Index');
       this.persistenceService.restoreToggle(document, this.key + ' Map');
     }
-    this.drawFrequenciesChart('ngAfterViewInit');
+    this.scheduleChartDraw();
+  }
+
+  /** Schedules a redraw after conditional template changes have rendered. */
+  private scheduleChartDraw() {
+    if (this.redrawPending) { return; }
+    this.redrawPending = true;
+    afterNextRender(() => {
+      this.redrawPending = false;
+      if (this.canvas) { this.drawFrequenciesChart('afterNextRender'); }
+    }, { injector: this.injector });
   }
 
   /** Search token changed event handler. */
