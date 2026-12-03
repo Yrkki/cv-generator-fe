@@ -1,0 +1,47 @@
+PortfolioService
+├── public toolbarService: ToolbarService
+│   ├── protected engine: EngineService
+│   │   ├── public searchService: SearchService
+│   │   │   ├── public filterService: FilterService
+│   │   │   │   ├── private searchEngineService: SearchEngineService
+│   │   │   │   │   └── private searchTokenizerService: SearchTokenizerService
+│   │   │   │   ├── public countCacheService: CountCacheService
+│   │   │   │   │   ├── public uiService: UiService
+│   │   │   │   │   │   ├── public imageService: ImageService
+│   │   │   │   │   │   │   ├── private entitiesModel: EntitiesModel
+│   │   │   │   │   │   │   └── private dataService: DataService
+│   │   │   │   │   │   │       └── public imageDataService: ImageDataService (+ HttpClient)
+│   │   │   │   │   │   ├── public localizationService: LocalizationService
+│   │   │   │   │   │   └── private entitiesModel: EntitiesModel
+│   │   │   │   │   ├── private tagCloudProcessorService: TagCloudProcessorService
+│   │   │   │   │   │   └── private excelDateFormatterService: ExcelDateFormatterService
+│   │   │   │   │   ├── private model: ModelModel
+│   │   │   │   │   │   ├── private portfolioModel: PortfolioModel
+│   │   │   │   │   │   ├── private filteredModel: FilteredModel
+│   │   │   │   │   │   │   └── public classifierService: ClassifierService
+│   │   │   │   │   │   │       ├── public uiService (see above)
+│   │   │   │   │   │   │       ├── public persistenceService: PersistenceService
+│   │   │   │   │   │   │       │   └── public entitiesModel: EntitiesModel
+│   │   │   │   │   │   │       └── public ontologyService: OntologyService
+│   │   │   │   │   │   │           ├── private portfolioModel: PortfolioModel
+│   │   │   │   │   │   │           └── public ontologyAdjusterService: OntologyAdjusterService
+│   │   │   │   │   │   └── private entitiesModel: EntitiesModel
+│   │   │   │   │   └── private chartService: ChartService
+│   │   │   │   │       ├── protected chartColorService: ChartColorService
+│   │   │   │   │       │   └── public chartModel: ChartModel
+│   │   │   │   │       ├── public chartModel: ChartModel
+│   │   │   │   │       └── public uiService (see above)
+│   │   │   │   └── private model: ModelModel (see above)
+│   │   │   └── public model: ModelModel (see above)
+│   │   ├── public filterService (see above)
+│   │   ├── public filterGeneralTimelineService: FilterGeneralTimelineService
+│   │   │   └── private model: ModelModel (see above)
+│   │   ├── public classifierService (see above)
+│   │   └── public model (see above)
+│   ├── public chartService (see above)
+│   ├── public persistenceService (see above)
+│   └── public model (see above)
+├── public persistenceService (see above)
+├── private countCacheService (see above)
+├── public engine: EngineService (see above)
+└── public model: ModelModel (see above)
