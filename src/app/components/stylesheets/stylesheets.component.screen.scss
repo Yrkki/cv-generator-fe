@@ -9,7 +9,7 @@
 @mixin reset-inner-columns() {
     @for $i from 1 through 32 {
         .columns#{$i} {
-            column-count: 1;
+            column-count: auto;
             }
     }
 }
