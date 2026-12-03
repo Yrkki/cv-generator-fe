@@ -1,6 +1,6 @@
-<span class="form-inline toolbar toolbar-container">
+<span class="d-flex flex-wrap form-inline toolbar toolbar-container">
   @if (!toolbarCollapsedToggleChecked) {
-    <span class="form-inline members">
+    <span class="d-flex flex-wrap form-inline members">
       <app-toggle [visibility]="toggles.includes(ToggleKind.InstantSearch)" #instantSearchToggle
         [toggleKind]="ToggleKind.InstantSearch" [entityKey]="key"
         (modelChanged)="instantSearchModelChanged.emit($event.value)" [context]="{ sliderClass: 'slider-orange' }"
@@ -25,7 +25,7 @@
   }
 
   @if (!toolbarCollapsedToggleChecked) {
-    <span class="form-inline members">
+    <span class="d-flex flex-wrap form-inline members">
       @if (toggles.includes(ToggleKind.TagCloudEmphasis)) {
         <app-truncator #tagCloudEmphasisTruncator [truncatorKind]="truncatorKind" [ngClass]="toggleClass">
         </app-truncator>
@@ -51,7 +51,7 @@
   }
 
   @if (!toolbarCollapsedToggleChecked) {
-    <span class="form-inline members">
+    <span class="d-flex flex-wrap form-inline members">
       <app-toggle [visibility]="toggles.includes(ToggleKind.Microprinted)" #microprintedToggle
         [toggleKind]="ToggleKind.Microprinted" [entityKey]="key" [context]="{ sliderClass: 'slider-violet' }"
         [ngClass]="toggleClass">

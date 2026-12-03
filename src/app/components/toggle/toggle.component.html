@@ -3,7 +3,7 @@
     (keypress)="inputService.keypress($event)" (click)="$event.stopPropagation()" [title]="tooltip">
     <label [id]="uiService.label(value + position)" [for]="uiService.id(value + position + ' checkbox')"
       class="form-label" [ngClass]="toggleService.decorations ? 'switch' : 'checkbox-inline'">
-      <input #inputToggle [ngClass]="toggleService.decorations ? '' : 'form-control bd-highlight'" type="checkbox"
+      <input #inputToggle [ngClass]="toggleService.decorations ? '' : 'form-check-input bd-highlight'" type="checkbox"
         [id]="uiService.id(value + position + ' checkbox')" [(ngModel)]="model" name="model" value="" role="checkbox"
         [attr.aria-label]="tooltip">
       @if (toggleService.decorations) {

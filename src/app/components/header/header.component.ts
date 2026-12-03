@@ -26,6 +26,18 @@ import { ToggleKind } from '../../enums/toggle-kind.enum';
 import { HeaderTitleComponent } from '../header-title/header-title.component';
 import { ToolbarComponent } from '../toolbar/toolbar.component';
 
+interface BootstrapCollapse {
+  getOrCreateInstance(element: Element, config: { toggle: boolean }): BootstrapCollapseInstance;
+}
+
+interface BootstrapCollapseInstance {
+  toggle(): void;
+}
+
+interface BootstrapGlobal {
+  Collapse: BootstrapCollapse;
+}
+
 /**
  * Header component.
  */
@@ -95,6 +107,61 @@ export class HeaderComponent {
   /** Save toggle delegate. */
   saveToggle(event: MouseEvent) {
     this.persistenceService.saveToggle(event);
+  }
+
+  /** Toggle section content while keeping nested controls independent from the header. */
+  toggleSection(event: MouseEvent) {
+    if (this.isInteractiveTarget(event.target)) {
+      return;
+    }
+
+    const header = event.currentTarget as HTMLElement;
+    const content = this.collapseContent();
+    if (content.classList.contains('collapsing')) {
+      return;
+    }
+
+    if (event.ctrlKey) {
+      this.saveToggle(event);
+    }
+
+    const wasExpanded = content.classList.contains('show');
+    this.bootstrapCollapse(content).toggle();
+
+    const isExpanded = !wasExpanded;
+    this.updateHeaderState(header, isExpanded);
+    if (!event.ctrlKey) {
+      this.saveToggle(event);
+    }
+  }
+
+  private isInteractiveTarget(target: EventTarget | null): boolean {
+    return target instanceof Element && target.closest(
+      'app-toolbar, app-sorter, app-classifier, app-toggle, app-multi-toggle, app-truncator, a, button, input, select, textarea'
+    ) !== null;
+  }
+
+  private collapseContent(): HTMLElement {
+    const contentId = this.entities[this.key]?.content;
+    const content = contentId ? document.getElementById(contentId) : null;
+    if (!content) {
+      throw new Error(`Collapse content not found for header "${this.key}".`);
+    }
+    return content;
+  }
+
+  private bootstrapCollapse(content: Element): BootstrapCollapseInstance {
+    const bootstrap = (window as Window & { bootstrap?: BootstrapGlobal }).bootstrap;
+    if (!bootstrap) {
+      throw new Error('Bootstrap JavaScript is not available.');
+    }
+    return bootstrap.Collapse.getOrCreateInstance(content, { toggle: false });
+  }
+
+  private updateHeaderState(header: HTMLElement, isExpanded: boolean) {
+    header.classList.toggle('collapsed', !isExpanded);
+    header.setAttribute('aria-expanded', String(isExpanded));
+    header.title = this.uiService.uiText(isExpanded ? 'Collapse this heading' : 'Expand this heading');
   }
 
   /** Simulate keyboard clicks delegate. */

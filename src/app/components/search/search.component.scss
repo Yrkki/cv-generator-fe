@@ -2,8 +2,6 @@
 @use "../stylesheets/stylesheets.component.color" as color;
 @use "../../stylesheets/geometry" as geometry;
 
-header,
-h1,
 .label-block,
 .checkbox-block,
 .text-block {
@@ -16,12 +14,46 @@ h1,
   font-size: 12px;
 }
 
-form {
-  flex-wrap: nowrap;
+.search-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
 }
 
-.form-inline {
-  align-items: start;
+.search-controls {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.search-input-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.search-input-row .form-control {
+  flex: 1 1 auto;
+  width: 1%;
+  min-width: 0;
+}
+
+.search-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.search-toolbar {
+  flex: 0 1 auto;
+  margin-left: auto;
+}
+
+.search-toolbar app-toolbar {
+  display: flex;
+  justify-content: flex-end;
 }
 
 @media only screen and (device-width <= 480px) {
@@ -38,15 +70,6 @@ form {
     height: $size;
     max-height: $size;
     max-width: $size;
-  }
-
-  header,
-  h1 {
-    $size: component.$button-size;
-
-    min-height: $size;
-    height: $size;
-    max-height: $size;
   }
 
   .text-block {

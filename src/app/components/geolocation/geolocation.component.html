@@ -9,11 +9,11 @@
     {{ uiService.ui['Served from']?.text }}
     {{ Location }}
     <span>
-      <img class="mr-1" [src]="GeolocationFlag" alt="{{ GeolocationFlagEmoji }}" loading="lazy" />
+      <img class="me-1" [src]="GeolocationFlag" alt="{{ GeolocationFlagEmoji }}" loading="lazy" />
     </span>
     @if (GeolocationIsEu) {
       <span>
-        <img class="mr-1" [src]="GeolocationFlagEu" alt="{{ GeolocationFlagEuEmoji }}" loading="lazy" />
+        <img class="me-1" [src]="GeolocationFlagEu" alt="{{ GeolocationFlagEuEmoji }}" loading="lazy" />
       </span>
     }
   </a>

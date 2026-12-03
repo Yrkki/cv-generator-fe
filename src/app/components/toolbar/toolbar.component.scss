@@ -10,11 +10,15 @@
         flex-flow: row wrap;
     }
 
+    align-items: center;
     font-size: 16px;
 }
 
 .members {
-    flex-flow: row;
+    // Bootstrap 4's form-inline aligned each control to the same vertical center.
+    align-items: center;
+    flex-flow: row wrap;
+    justify-content: flex-end;
 }
 
 .toolbar-in {

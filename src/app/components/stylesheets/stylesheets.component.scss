@@ -91,6 +91,16 @@ div[class*=" col-"] {
     overflow: hidden;
 }
 
+.table {
+    --bs-table-bg: transparent;
+
+    background-color: transparent;
+}
+
+.table img {
+    background-color: transparent;
+}
+
 .pair-header {
     color: color.$header-fore-color;
 }
@@ -294,11 +304,19 @@ td a {
     .checkbox-inline,
     .radio-inline {
         padding: 5px;
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
 
         &:hover {
             @include hover-highlight;
         }
+    }
+
+    .checkbox-inline .form-check-input,
+    .radio-inline .form-check-input {
+        float: none;
+        margin: 0 2px 0 0;
     }
 
     label input {
@@ -308,14 +326,6 @@ td a {
 
 .form-control[type="number"] {
     width: 5em;
-}
-
-.form-control[type="checkbox"] {
-    width: 2em;
-}
-
-.form-control[type="radio"] {
-    width: 2em;
 }
 
 #go-to-top-btn {
@@ -344,6 +354,16 @@ td a {
 
 .toolbar {
     float: right;
+    justify-content: flex-end;
+}
+
+.toolbar-container {
+    justify-content: flex-end;
+}
+
+.members {
+    flex-flow: row wrap;
+    justify-content: flex-end;
 }
 
 span.more {
@@ -362,8 +382,8 @@ div.more {
     color: color.$header-fore-color;
 }
 
-.border-right {
-    border-right: 2px solid color.$header-fore-color !important;
+.border-end {
+    border-inline-end: 2px solid color.$header-fore-color !important;
 }
 
 @include meta.load-css("../stylesheets/stylesheets.component.decorations");

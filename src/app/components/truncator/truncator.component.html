@@ -1,9 +1,10 @@
 @if (truncatorKind > -1) {
-  <span class="form-inline">
+  <span class="d-flex flex-wrap form-inline justify-content-end">
     <span class="d-print-none extra-function"
       #clickableFocusThreshold (keypress)="inputService.keypress($event)" (click)="$event.stopPropagation()"
       [title]="uiService.uiText(context.value)">
-      <label [id]="uiService.label(context.value)" [for]="context.value + ' number'" class="form-label checkbox-inline">
+      <label [id]="uiService.label(context.value)" [for]="context.value + ' number'"
+        class="form-label checkbox-inline focus-threshold-label">
         @if (!portfolioService.toolbarService.decorations) {
           {{ uiService.uiText(context.displayValue) }}:&nbsp;
         }

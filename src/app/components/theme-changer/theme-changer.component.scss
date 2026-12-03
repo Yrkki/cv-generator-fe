@@ -1,5 +1,37 @@
 @use "../stylesheets/stylesheets.component";
 
-div, span {
-    margin-bottom: 0;
+.theme-settings-row {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.theme-setting-field {
+  display: flex;
+  flex: 1 1 15rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.theme-setting-field label {
+  flex: 0 0 auto;
+  margin-bottom: 0;
+}
+
+.theme-setting-field input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (width <= 575.98px) {
+  .theme-settings-row,
+  .theme-setting-field {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .theme-setting-field {
+    width: 100%;
+  }
 }

@@ -5,7 +5,7 @@
 </a>
 
 @if (sorterKind > -1) {
-  <app-sorter #sorter [sorterKind]="sorterKind" [type]="key"></app-sorter>
+  <app-sorter #sorter [sorterKind]="sorterKind" [type]="key" (click)="$event.stopPropagation()"></app-sorter>
 } @else {
   {{ entity?.section }}
   @if (entity?.emSymbol) {

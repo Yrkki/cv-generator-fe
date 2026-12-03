@@ -162,6 +162,22 @@ describe('ToggleComponent', () => {
     expect(component.propertyName).toBe('Curriculum Vitae tag cloud emphasis');
   });
 
+  it('should render a persisted plain checkbox with the Bootstrap 5 checkbox class', async () => {
+    component.toggleKind = ToggleKind.Pagination;
+    component.entityKey = 'Version';
+    component.persistenceService.setItem('decorations', 'false');
+    component.persistenceService.setItem(component.propertyName, 'true');
+    expect(component.model).toBe(true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const input = fixture.nativeElement.querySelector('input[type="checkbox"]') as HTMLInputElement;
+    expect(input.classList.contains('form-check-input')).toBe(true);
+    expect(input.classList.contains('form-control')).toBe(false);
+    expect(input.checked).toBe(true);
+  });
+
   it('should emit settings changed after persisting the model and before model changed', () => {
     const order: string[] = [];
     const settingsChanged = vi.fn(() => order.push('settingsChanged$'));

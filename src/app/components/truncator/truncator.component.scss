@@ -1,1 +1,19 @@
 @use "../stylesheets/stylesheets.component";
+
+.extra-function .focus-threshold-label {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+@media (width <= 575.98px) {
+  .extra-function .focus-threshold-label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    white-space: normal;
+  }
+}

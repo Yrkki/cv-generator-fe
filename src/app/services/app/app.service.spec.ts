@@ -72,20 +72,35 @@ describe('AppService', () => {
   });
 
   it('should check lifecycle hooks', () => {
-    const beforePrintHandler = () => { };
-    const afterPrintHandler = () => { };
+    const beforePrintHandler = vi.fn();
+    const afterPrintHandler = vi.fn();
+    const previousMatchMedia = globalThis.matchMedia;
+    let mediaChangeHandler: ((event: MediaQueryListEvent) => void) | undefined;
 
-    service.detectMedia(beforePrintHandler, afterPrintHandler);
-    debugService.onMediaQueryListChange(new MediaQueryListEvent('change'));
-    service.detectMedia(beforePrintHandler, afterPrintHandler);
-    const matchMedia = globalThis.matchMedia;
-    (globalThis as any).matchMedia = false;
-    service.detectMedia(beforePrintHandler, afterPrintHandler);
-    globalThis.matchMedia = matchMedia;
+    (globalThis as any).matchMedia = vi.fn(() => ({
+      addEventListener: (_type: string, handler: (event: MediaQueryListEvent) => void) => {
+        mediaChangeHandler = handler;
+      }
+    }));
 
-    [true, false].forEach((_) => {
-      debugService.onDetectMedia(beforePrintHandler, afterPrintHandler, _);
-    });
+    try {
+      service.detectMedia(beforePrintHandler, afterPrintHandler);
+      expect(mediaChangeHandler).toBeTypeOf('function');
+
+      if (!mediaChangeHandler) {
+        throw new Error('Print media change handler was not registered');
+      }
+
+      mediaChangeHandler({ matches: true } as MediaQueryListEvent);
+      expect(beforePrintHandler).toHaveBeenCalledOnce();
+      expect(afterPrintHandler).not.toHaveBeenCalled();
+
+      mediaChangeHandler({ matches: false } as MediaQueryListEvent);
+      expect(afterPrintHandler).toHaveBeenCalledOnce();
+    } finally {
+      globalThis.matchMedia = previousMatchMedia;
+    }
+
     expect(service).toBeTruthy();
   });
 

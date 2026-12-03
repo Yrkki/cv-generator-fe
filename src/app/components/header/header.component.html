@@ -1,12 +1,14 @@
 <ng-template #headerContent let-key="key" let-nextSortElement="nextSortElement">
   <app-header-title #headerTitle [key]="key" [nextSortElement]="nextSortElement"></app-header-title>
-  <app-toolbar #toolbar [key]="key" [toggles]="toggles"></app-toolbar>
+  <app-toolbar #toolbar [key]="key" [toggles]="toggles" (click)="$event.stopPropagation()"></app-toolbar>
 </ng-template>
 
 @if (portfolioService.toolbarService.editMode || !portfolioService.persistenceService.getToggleValue(key)) {
   <header
-    [id]="entities[key]?.key" #clickable (keypress)="keypress($event)" (click)="saveToggle($event)" data-toggle="collapse"
-    [attr.data-target]="'#' + entities[key]?.content" [attr.aria-labelledby]="tabName(key)">
+    [id]="entities[key]?.key" #clickable (keypress)="keypress($event)" (click)="toggleSection($event)"
+    [attr.data-bs-target]="'#' + entities[key]?.content" [attr.aria-controls]="entities[key]?.content"
+    [attr.aria-expanded]="!portfolioService.persistenceService.getToggleValue(key)"
+    [attr.aria-labelledby]="tabName(key)">
     @if (portfolioService.toolbarService.editMode || !editModeOnly) {
       <ng-container [class.print-hidden]="editModeOnly">
         @if (headingLevel === 1) {

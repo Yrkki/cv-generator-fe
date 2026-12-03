@@ -1,18 +1,18 @@
 <header>
   <h1>
-    <span class="form-inline toolbar">
-      <a #clickableDownloadSettings [href]="settings" class="btn btn-square close p-0 bd-highlight text-success"
+    <span class="d-flex flex-wrap form-inline toolbar">
+      <a #clickableDownloadSettings [href]="settings" class="btn btn-square fs-4 fw-bold lh-1 opacity-50 p-0 bd-highlight text-success"
         [download]="defaultSettingsFileName" [title]="downloadSettingsTooltip" rel="noopener noreferrer"
         [attr.aria-label]="uiService.linkLabel(downloadSettingsTooltip)" (keypress)="inputService.keypress($event)"
         role="button" tabindex="0">
         <ng-container aria-hidden="true"><em class="fas fa-download"></em></ng-container>
       </a>
-      <div class="custom-file d-none">
-        <input #inputGroupUploadSettings type="file" class="custom-file-input" id="inputGroupUploadSettings"
+      <div class="d-none">
+        <input #inputGroupUploadSettings type="file" id="inputGroupUploadSettings"
           (change)="onUploadSettingsChanged($event)" [accept]="defaultSettingsFileExtension">
-        <label #uploadSettingsLabel class="custom-file-label" for="inputGroupUploadSettings"></label>
+        <label #uploadSettingsLabel for="inputGroupUploadSettings"></label>
       </div>
-      <a #clickableUploadSettings class="btn btn-square close p-0 bd-highlight text-danger"
+      <a #clickableUploadSettings class="btn btn-square fs-4 fw-bold lh-1 opacity-50 p-0 bd-highlight text-danger"
         [title]="uploadSettingsTooltip" rel="noopener noreferrer"
         [attr.aria-label]="uiService.linkLabel(uploadSettingsTooltip)" (click)="onUploadClicked($event)"
         (keypress)="inputService.keypress($event)" role="button" tabindex="0">

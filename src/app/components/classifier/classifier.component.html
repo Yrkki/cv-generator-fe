@@ -1,9 +1,9 @@
 @if (!toolbarCollapsedToggleChecked) {
   <!-- The 'classify' prefix goes with the classifier group, as the sorter's 'by' with the sort field group. -->
-  <span class="form-inline members">
+  <span class="d-flex flex-wrap form-inline members">
     {{ uiService.uiText('classify') }}
   </span>
-  <span class="form-inline members">
+  <span class="d-flex flex-wrap form-inline members">
     <span #clickableHome (click)="subComponent.next($event, Go.Home)" (keypress)="inputService.keypress($event)"
       [title]="subComponent.nextTitle(Go.Home)" [attr.aria-labelledby]="uiService.label(displayType) + '_home'">
       <em class="far fa-snowflake"></em>

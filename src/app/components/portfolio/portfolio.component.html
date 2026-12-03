@@ -8,7 +8,7 @@
     <img class="navbar-brand-img" src="{{ uiService.imageService.getAssetUri('CV Generator logo.png') }}"
       (error)="portfolioService.engine.imageErrorService.hideOnError($event)" [alt]="uiService.uiText('CV Generator')" />
     </a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
       aria-controls="navbarSupportedContent" aria-expanded="false"
       [attr.aria-label]="uiService.uiText('Toggle navigation')">
       <span class="navbar-toggler-icon"></span>
@@ -109,7 +109,7 @@
             @if ((portfolioService.cvDefined() || portfolioService.projectsDefined()) && portfolioService.uiDefined()) {
               <div
                 class="d-print-none">
-                <button id="go-to-top-btn" type="button" class="btn btn-square close p-0 bd-highlight"
+                <button id="go-to-top-btn" type="button" class="btn btn-square fs-4 fw-bold lh-1 opacity-50 text-dark p-0 bd-highlight"
                   [attr.aria-label]="portfolioService.model.ui['Go to top']?.text" #clickableGoToTop
                   (keypress)="inputService.keypress($event)" (click)="documentService.goToTop()"
                   title="{{ portfolioService.model.ui['Go to top']?.text }}">
@@ -135,7 +135,7 @@
                       <div id="{{ entity.content }}" class="collapse show">
                         <app-search [position]="entity.key"></app-search>
                         <span class="d-flex">
-                          <app-theme-changer class="form-group flex-grow-1 pr-3 mr-3 border-right"></app-theme-changer>
+                          <app-theme-changer class="mb-3 flex-grow-1 pe-3 me-3 border-end"></app-theme-changer>
                           <app-settings-sharer></app-settings-sharer>
                         </span>
                         <div [ngClass]="portfolioService.toolbarService.getColumnsClass(entity.contentColumns)">

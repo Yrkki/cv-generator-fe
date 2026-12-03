@@ -69,12 +69,12 @@ export class AppService {
    *
    * @param mediaQueryListChangeEvent Media query change event.
    */
-  private onMediaQueryListChange(mediaQueryListChangeEvent: MediaQueryListEvent): any {
+  private onMediaQueryListChange = (mediaQueryListChangeEvent: MediaQueryListEvent): void => {
     return this.onDetectMedia(
       globalThis.onbeforeprint as PrintCallback,
       globalThis.onafterprint as PrintCallback,
       mediaQueryListChangeEvent.matches);
-  }
+  };
 
   /** Subscribe events */
   public subscribeUiInvalidated(callback: (uiInvalidated: boolean) => void) {

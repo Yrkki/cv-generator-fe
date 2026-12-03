@@ -53,7 +53,7 @@
       [title]="tooltipOf('tag cloud', '')"
       #clickableTagCloud (keypress)="inputService.keypress($event)"
       (click)="portfolioService.toolbarService.tagCloud=TagCloudDisplayMode.tagCloud">
-      <input type="radio" class="form-control bd-highlight" id="tag cloud radio"
+      <input type="radio" class="form-check-input bd-highlight" id="tag cloud radio"
         [(ngModel)]="portfolioService.toolbarService.tagCloud" [value]="TagCloudDisplayMode.tagCloud" name="options"
         role="radio" [attr.aria-label]="tooltipOf('tag cloud', '')">{{
         portfolioService.model.ui['tag cloud']?.text }}
@@ -62,7 +62,7 @@
       [title]="tooltipOf('chart', '')" #clickableChart
       (keypress)="inputService.keypress($event)"
       (click)="portfolioService.toolbarService.tagCloud=TagCloudDisplayMode.chart">
-      <input type="radio" class="form-control bd-highlight" id="chart radio"
+      <input type="radio" class="form-check-input bd-highlight" id="chart radio"
         [(ngModel)]="portfolioService.toolbarService.tagCloud" [value]="TagCloudDisplayMode.chart" name="options"
         role="radio" [attr.aria-label]="tooltipOf('chart', '')">{{
         portfolioService.model.ui['chart']?.text }}
@@ -71,7 +71,7 @@
       [title]="tooltipOf('both', '')" #clickableBoth
       (keypress)="inputService.keypress($event)"
       (click)="portfolioService.toolbarService.tagCloud=TagCloudDisplayMode.both">
-      <input type="radio" class="form-control bd-highlight" id="both radio"
+      <input type="radio" class="form-check-input bd-highlight" id="both radio"
         [(ngModel)]="portfolioService.toolbarService.tagCloud" [value]="TagCloudDisplayMode.both" name="options"
         role="radio" [attr.aria-label]="tooltipOf('both', '')">{{
         portfolioService.model.ui['both']?.text }}

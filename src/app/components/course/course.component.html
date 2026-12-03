@@ -81,7 +81,7 @@
             @if (propertyName[image]) {
               <span class="d-block">
                 <a href="{{ getAccomplishmentCertificateLogoImageUri(propertyName[image], true) }}" class="d-block"
-                  [ngClass]="portfolioService.toolbarService.editMode ? 'mr-5' : 'mr-2'" target="_blank"
+                  [ngClass]="portfolioService.toolbarService.editMode ? 'me-5' : 'me-2'" target="_blank"
                   rel="noopener noreferrer" [attr.aria-label]="linkLabel(ui[image]?.text)">
                   <img class="mw-100" [ngClass]="image === 'Certificate logo' && propertyName['Certificate tag'] ? '' : 'mb-2'"
                     src="{{ getAccomplishmentCertificateLogoImageUri(propertyName[image], true) }}"

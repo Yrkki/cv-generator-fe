@@ -63,6 +63,17 @@ describe('SearchComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('keeps search actions with the input and separates the right-aligned main toolbar', () => {
+    const searchInputRow = fixture.nativeElement.querySelector('.search-input-row');
+    const searchActions = fixture.nativeElement.querySelector('.search-actions');
+    const searchToolbar = fixture.nativeElement.querySelector('.search-toolbar');
+
+    expect(searchInputRow.contains(searchActions)).toBe(true);
+    expect(searchActions.querySelectorAll('button')).toHaveLength(3);
+    expect(searchToolbar.querySelector('app-toolbar')).toBeTruthy();
+    expect(searchInputRow.contains(searchToolbar)).toBe(false);
+  });
+
   it('should check lifecycle hooks', () => {
     expect(() => {
       TestingCommon.checkLifecycleHooks(component);
