@@ -3,6 +3,8 @@
 ## Purpose
 Help an AI coding agent get productive quickly: architecture, internal tiers, developer flows, testing patterns, DI/factory conventions, and security/integration points with live links to the most relevant artifacts.
 
+Before work involving multicolumn layout, graphics/canvas sizing, browser overflow, or Bootstrap migration, read the shared findings in [layout-and-bootstrap-findings.md](../.kiro/steering/layout-and-bootstrap-findings.md). Revalidate them against current code before making changes.
+
 Global quick links
 Repo root: [README.md](../README.md)
 Root package manifest: [package.json](../package.json)
