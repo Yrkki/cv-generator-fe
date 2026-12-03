@@ -124,6 +124,6 @@ export class ToolbarService {
 
   /** Columns class. */
   public getColumnsClass(value: string): string {
-    return (this.columns[value] ? 'columns2' : 'columns1') + ' clear-both';
+    return this.columns[value] ? 'columns2 clear-both' : 'clear-both';
   }
 }

@@ -145,6 +145,7 @@ describe('ToolbarService', () => {
       service.columns[item] = _;
 
       readAll = service.getColumnsClass(item);
+      expect(readAll).toBe(_ ? 'columns2 clear-both' : 'clear-both');
     });
     expect(service).toBeTruthy();
   });
