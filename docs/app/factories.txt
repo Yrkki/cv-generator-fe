@@ -1,0 +1,10 @@
+FACTORIES TIER
+Source: src/app/factories/
+Purpose: DI factory classes and the configured services and dependencies they provide.
+
+FACTORY TREES
+Factory -> configured service -> constructor dependency trees
+SorterServiceFactory
+\-- SorterServiceService
+TruncatorServiceFactory
+\-- TruncatorServiceService

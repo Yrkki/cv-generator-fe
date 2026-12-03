@@ -1,0 +1,192 @@
+MODULES TIER
+Source: src/app/modules/
+Purpose: Angular NgModules composed through feature-module imports and declarations.
+
+MODULE TREES
+NgModule import trees; declarations and providers are annotated on each module
+|-- AppConfigModule [providers: AppService, ConfigService, IsSecureGuardService]
+|   \-- UpdateModule [providers: LogUpdateService, PromptUpdateService, CheckForUpdateService]
+|-- FeatureModule
+|   |-- ContentModule
+|   |   |-- CorporateModule [declares: CorporateComponent]
+|   |   |   |-- CorporateRoutingModule
+|   |   |   \-- SocBarModule [declares: SocBarComponent]
+|   |   |       \-- SocBarRoutingModule
+|   |   \-- WebpageModule [declares: WebpageComponent]
+|   |       |-- SocBarModule [declares: SocBarComponent] (see above)
+|   |       \-- WebpageRoutingModule
+|   |-- ContextSwitcherModule [declares: ContextSwitcherComponent] [providers: ContextService, provideHttpClient]
+|   |   |-- ContextModule [declares: ContextComponent] [providers: provideHttpClient]
+|   |   |   \-- ContextRoutingModule
+|   |   \-- ContextSwitcherRoutingModule
+|   \-- PortfolioModule [declares: PortfolioComponent]
+|       |-- EntitiesModule [providers: EntitiesService, EntitiesAdjusterService, CountCacheService, TagCloudProcessorService]
+|       |   |-- CvModule [declares: CvComponent]
+|       |   |   |-- AccomplishmentsModule [declares: AccomplishmentsComponent] [providers: AccomplishmentsService]
+|       |   |   |   |-- AccomplishmentModule [declares: AccomplishmentComponent]
+|       |   |   |   |   |-- AccomplishmentRoutingModule
+|       |   |   |   |   |-- CourseListModule [declares: CourseListComponent]
+|       |   |   |   |   |   \-- CourseListRoutingModule
+|       |   |   |   |   |-- CourseModule [declares: CourseComponent] [providers: DatePipe]
+|       |   |   |   |   |   |-- CategoryModule [declares: CategoryComponent]
+|       |   |   |   |   |   |   \-- CategoryRoutingModule
+|       |   |   |   |   |   |-- CourseListModule [declares: CourseListComponent] (see above)
+|       |   |   |   |   |   |-- CourseRoutingModule
+|       |   |   |   |   |   |-- IndexModule [declares: IndexComponent]
+|       |   |   |   |   |   |   \-- IndexRoutingModule
+|       |   |   |   |   |   \-- SelectorHeaderModule [declares: SelectorHeaderComponent]
+|       |   |   |   |   |       |-- HeaderModule [declares: HeaderComponent]
+|       |   |   |   |   |       |   |-- HeaderRoutingModule
+|       |   |   |   |   |       |   |-- HeaderTitleModule [declares: HeaderTitleComponent]
+|       |   |   |   |   |       |   |   |-- HeaderTitleRoutingModule
+|       |   |   |   |   |       |   |   \-- SorterModule [declares: SorterComponent]
+|       |   |   |   |   |       |   |       |-- ClassifierModule [declares: ClassifierComponent]
+|       |   |   |   |   |       |   |       |   |-- ClassifierRoutingModule
+|       |   |   |   |   |       |   |       |   \-- ToggleModule [declares: ToggleComponent] [providers: ToggleService]
+|       |   |   |   |   |       |   |       |       \-- ToggleRoutingModule
+|       |   |   |   |   |       |   |       |-- SorterRoutingModule
+|       |   |   |   |   |       |   |       \-- ToggleModule [declares: ToggleComponent] [providers: ToggleService] (see above)
+|       |   |   |   |   |       |   |-- ToggleModule [declares: ToggleComponent] [providers: ToggleService] (see above)
+|       |   |   |   |   |       |   \-- ToolbarModule [declares: ToolbarComponent]
+|       |   |   |   |   |       |       |-- MultiToggleModule [declares: MultiToggleComponent]
+|       |   |   |   |   |       |       |   \-- MultiToggleRoutingModule
+|       |   |   |   |   |       |       |-- ToggleModule [declares: ToggleComponent] [providers: ToggleService] (see above)
+|       |   |   |   |   |       |       |-- ToolbarRoutingModule
+|       |   |   |   |   |       |       \-- TruncatorModule [declares: TruncatorComponent]
+|       |   |   |   |   |       |           |-- ToggleModule [declares: ToggleComponent] [providers: ToggleService] (see above)
+|       |   |   |   |   |       |           \-- TruncatorRoutingModule
+|       |   |   |   |   |       \-- SelectorHeaderRoutingModule
+|       |   |   |   |   |-- HeaderModule [declares: HeaderComponent] (see above)
+|       |   |   |   |   |-- IndexModule [declares: IndexComponent] (see above)
+|       |   |   |   |   \-- LanguageModule [declares: LanguageComponent]
+|       |   |   |   |       \-- LanguageRoutingModule
+|       |   |   |   |-- AccomplishmentsProviderModule [declares: AccomplishmentsProviderComponent]
+|       |   |   |   |   \-- AccomplishmentsProviderRoutingModule
+|       |   |   |   |-- AccomplishmentsRoutingModule
+|       |   |   |   |-- GeneralTimelineMapModule [declares: GeneralTimelineMapComponent]
+|       |   |   |   |   |-- GeneralTimelineMapRoutingModule
+|       |   |   |   |   \-- HeaderModule [declares: HeaderComponent] (see above)
+|       |   |   |   |-- HeaderModule [declares: HeaderComponent] (see above)
+|       |   |   |   |-- OntologyModule [providers: OntologyService, OntologyAdjusterService, ClassifierService]
+|       |   |   |   \-- PublicationModule [declares: PublicationComponent]
+|       |   |   |       |-- HeaderModule [declares: HeaderComponent] (see above)
+|       |   |   |       |-- IndexModule [declares: IndexComponent] (see above)
+|       |   |   |       |-- PublicationListModule [declares: PublicationListComponent]
+|       |   |   |       |   \-- PublicationListRoutingModule
+|       |   |   |       |-- PublicationRoutingModule
+|       |   |   |       \-- SorterModule [declares: SorterComponent] (see above)
+|       |   |   |-- BackgroundModule [declares: BackgroundComponent]
+|       |   |   |   |-- BackgroundRoutingModule
+|       |   |   |   |-- EducationModule [declares: EducationComponent]
+|       |   |   |   |   |-- EducationRoutingModule
+|       |   |   |   |   |-- PropertyModule [declares: PropertyComponent]
+|       |   |   |   |   |   |-- PropertyProviderModule [declares: PropertyProviderComponent]
+|       |   |   |   |   |   |   \-- PropertyProviderRoutingModule
+|       |   |   |   |   |   \-- PropertyRoutingModule
+|       |   |   |   |   |-- SelectorHeaderModule [declares: SelectorHeaderComponent] (see above)
+|       |   |   |   |   \-- SelectorModule [declares: SelectorComponent]
+|       |   |   |   |       |-- SelectorHeaderModule [declares: SelectorHeaderComponent] (see above)
+|       |   |   |   |       \-- SelectorRoutingModule
+|       |   |   |   |-- HeaderModule [declares: HeaderComponent] (see above)
+|       |   |   |   |-- PersonalDataModule [declares: PersonalDataComponent]
+|       |   |   |   |   |-- PersonalDataRoutingModule
+|       |   |   |   |   |-- SelectorHeaderModule [declares: SelectorHeaderComponent] (see above)
+|       |   |   |   |   \-- SelectorModule [declares: SelectorComponent] (see above)
+|       |   |   |   \-- ProfessionalExperienceModule [declares: ProfessionalExperienceComponent]
+|       |   |   |       |-- ProfessionalExperienceRoutingModule
+|       |   |   |       |-- PropertyModule [declares: PropertyComponent] (see above)
+|       |   |   |       |-- SelectorHeaderModule [declares: SelectorHeaderComponent] (see above)
+|       |   |   |       \-- SelectorModule [declares: SelectorComponent] (see above)
+|       |   |   |-- CvRoutingModule
+|       |   |   \-- PersonalDataModule [declares: PersonalDataComponent] (see above)
+|       |   |-- FooterModule [declares: FooterComponent]
+|       |   |   |-- BadgeModule [declares: BadgeComponent]
+|       |   |   |   \-- BadgeRoutingModule
+|       |   |   |-- FooterProviderModule [declares: FooterProviderComponent]
+|       |   |   |   \-- FooterProviderRoutingModule
+|       |   |   |-- FooterRoutingModule
+|       |   |   |-- GeolocationModule [declares: GeolocationComponent]
+|       |   |   |   \-- GeolocationRoutingModule
+|       |   |   |-- HeaderModule [declares: HeaderComponent] (see above)
+|       |   |   |-- NavigationModule [declares: NavigationComponent, KeysPipe]
+|       |   |   |   \-- NavigationRoutingModule
+|       |   |   |-- SearchModule [declares: SearchComponent] [providers: SearchEngineService, SearchHistoryService, SearchTokenizerService]
+|       |   |   |   |-- HeaderModule [declares: HeaderComponent] (see above)
+|       |   |   |   |-- SearchProviderModule [declares: SearchProviderComponent]
+|       |   |   |   |   \-- SearchProviderRoutingModule
+|       |   |   |   |-- SearchRoutingModule
+|       |   |   |   |-- ToggleModule [declares: ToggleComponent] [providers: ToggleService] (see above)
+|       |   |   |   \-- ToolbarModule [declares: ToolbarComponent] (see above)
+|       |   |   \-- SubfooterModule
+|       |   |       |-- BadgeModule [declares: BadgeComponent] (see above)
+|       |   |       |-- HeaderModule [declares: HeaderComponent] (see above)
+|       |   |       |-- PipelineModule [declares: PipelineComponent]
+|       |   |       |   |-- BadgeModule [declares: BadgeComponent] (see above)
+|       |   |       |   |-- HeaderModule [declares: HeaderComponent] (see above)
+|       |   |       |   \-- PipelineRoutingModule
+|       |   |       |-- ReferenceArchitectureModule [declares: ReferenceArchitectureComponent]
+|       |   |       |   |-- HeaderModule [declares: HeaderComponent] (see above)
+|       |   |       |   \-- ReferenceArchitectureRoutingModule
+|       |   |       |-- ServiceCatalogModule [declares: ServiceCatalogComponent]
+|       |   |       |   |-- BadgeModule [declares: BadgeComponent] (see above)
+|       |   |       |   |-- HeaderModule [declares: HeaderComponent] (see above)
+|       |   |       |   \-- ServiceCatalogRoutingModule
+|       |   |       \-- VersionModule [declares: VersionComponent]
+|       |   |           |-- BadgeModule [declares: BadgeComponent] (see above)
+|       |   |           |-- HeaderModule [declares: HeaderComponent] (see above)
+|       |   |           \-- VersionRoutingModule
+|       |   |-- GeneralTimelineModule [declares: GeneralTimelineComponent]
+|       |   |   |-- GeneralTimelineRoutingModule
+|       |   |   \-- HeaderModule [declares: HeaderComponent] (see above)
+|       |   |-- ProjectGanttChartMapModule [declares: ProjectGanttChartMapComponent]
+|       |   |   \-- ProjectGanttChartMapRoutingModule
+|       |   |-- ProjectModule [declares: ProjectComponent]
+|       |   |   |-- HeaderModule [declares: HeaderComponent] (see above)
+|       |   |   |-- HeaderTitleModule [declares: HeaderTitleComponent] (see above)
+|       |   |   |-- ProjectCardModule [declares: ProjectCardComponent]
+|       |   |   |   \-- ProjectCardRoutingModule
+|       |   |   |-- ProjectContributionsModule [declares: ProjectContributionsComponent]
+|       |   |   |   |-- ProjectContributionsRoutingModule
+|       |   |   |   |-- ProjectListModule [declares: ProjectListComponent]
+|       |   |   |   |   |-- ProjectListRoutingModule
+|       |   |   |   |   \-- SorterModule [declares: SorterComponent] (see above)
+|       |   |   |   \-- SorterModule [declares: SorterComponent] (see above)
+|       |   |   |-- ProjectGanttChartModule [declares: ProjectGanttChartComponent]
+|       |   |   |   \-- ProjectGanttChartRoutingModule
+|       |   |   |-- ProjectIndexModule [declares: ProjectIndexComponent]
+|       |   |   |   |-- ProjectIndexRoutingModule
+|       |   |   |   \-- SorterModule [declares: SorterComponent] (see above)
+|       |   |   |-- ProjectListModule [declares: ProjectListComponent] (see above)
+|       |   |   |-- ProjectRoutingModule
+|       |   |   \-- SorterModule [declares: SorterComponent] (see above)
+|       |   |-- ProjectSummaryModule [declares: ProjectSummaryComponent]
+|       |   |   |-- HeaderModule [declares: HeaderComponent] (see above)
+|       |   |   |-- MapModule [declares: MapComponent] [providers: MapService]
+|       |   |   |   \-- MapRoutingModule
+|       |   |   |-- ProjectSummaryRoutingModule
+|       |   |   |-- SorterModule [declares: SorterComponent] (see above)
+|       |   |   \-- SpectrumModule [declares: SpectrumComponent]
+|       |   |       |-- IndexModule [declares: IndexComponent] (see above)
+|       |   |       |-- SorterModule [declares: SorterComponent] (see above)
+|       |   |       |-- SpectrumProviderModule [declares: SpectrumProviderComponent]
+|       |   |       |   |-- SorterModule [declares: SorterComponent] (see above)
+|       |   |       |   \-- SpectrumProviderRoutingModule
+|       |   |       \-- SpectrumRoutingModule
+|       |   \-- WidgetModule [providers: ToolbarService]
+|       |       |-- ChartModule [providers: ChartService, ChartColorService, GanttChartService, GeneralTimelineService]
+|       |       |-- HeaderModule [declares: HeaderComponent] (see above)
+|       |       |-- PropertyModule [declares: PropertyComponent] (see above)
+|       |       |-- SettingsSharerModule [declares: SettingsSharerComponent]
+|       |       |   \-- SettingsSharerRoutingModule
+|       |       |-- ThemeChangerModule [declares: ThemeChangerComponent] [providers: ThemeChangerService]
+|       |       |   \-- ThemeChangerRoutingModule
+|       |       |-- ToggleModule [declares: ToggleComponent] [providers: ToggleService] (see above)
+|       |       \-- TruncatorModule [declares: TruncatorComponent] (see above)
+|       |-- ModelModule [providers: ModelModel, PortfolioModel, FilteredModel, EntitiesModel, AccomplishmentsModel, ChartModel]
+|       \-- PortfolioRoutingModule
+\-- StackModule
+    |-- DataModule [providers: DataService, ImageDataService, DataLoaderService, PersistenceService]
+    |-- EngineModule [providers: EngineService, SearchService, FilterService, FilterGeneralTimelineService]
+    \-- IoModule
+        |-- InputModule [providers: SanitizerService, InputService]
+        \-- UiModule [providers: DocumentService, ImageService, LocalizationService, UiService, ExcelDateFormatterService]

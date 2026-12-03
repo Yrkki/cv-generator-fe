@@ -1,0 +1,14 @@
+MODEL TIER
+Source: src/app/model/
+Purpose: Application model classes and their constructor dependencies.
+
+MODEL TREES
+Model constructor dependency trees (shared model classes are marked once)
+\-- AccomplishmentsModel
+\-- ChartModel
+\-- EntitiesModel
+\-- FilteredModel
+\-- ModelModel
+    |-- PortfolioModel
+    |-- FilteredModel (see above)
+    \-- EntitiesModel (see above)

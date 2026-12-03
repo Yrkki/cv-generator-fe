@@ -1,0 +1,95 @@
+COMPONENTS TIER
+Source: src/app/components/
+Purpose: Angular components composed through template selectors, with their direct constructor dependencies.
+
+COMPONENT TREES
+Component selector composition (children inferred from component templates; repeated components marked once)
+|-- AccomplishmentsProviderComponent <app-accomplishments-provider> [DI: PortfolioService, EntitiesService, InputService, UiService, PersistenceService]
+|-- ContextSwitcherComponent <app-context-switcher> [DI: ContextService, UiService, InputService, PersistenceService, ChangeNotificationService]
+|   \-- ContextComponent <app-context> [DI: ContextService, UiService, InputService]
+|-- CorporateComponent <app-corporate> [DI: PortfolioService, UiService, DataLoaderService]
+|   \-- SocBarComponent <app-soc-bar> [DI: UiService]
+|-- FooterProviderComponent <app-footer-provider> [DI: PortfolioService, InputService, UiService, PersistenceService]
+|-- PortfolioComponent <app-portfolio> [DI: PortfolioService, AccomplishmentsService, InputService, UiService, DocumentService, DataLoaderService, DataService]
+|   |-- CvComponent <app-cv> [DI: PortfolioService, PersistenceService]
+|   |   |-- AccomplishmentsComponent <app-accomplishments> extends AccomplishmentsProviderComponent [DI: AccomplishmentsService, PortfolioService, EntitiesService, InputService, UiService, PersistenceService]
+|   |   |   |-- AccomplishmentComponent <app-accomplishment> extends AccomplishmentsProviderComponent [DI: PortfolioService, EntitiesService, SorterService, TruncatorService, InputService, UiService, PersistenceService]
+|   |   |   |   |-- CourseComponent <app-course> extends PropertyComponent [DI: PortfolioService, InputService, UiService, DataService, ExcelDateFormatterService, ClassifierService]
+|   |   |   |   |   |-- CategoryComponent <app-category> [DI: PortfolioService, OntologyAdjusterService, ClassifierService, InputService, UiService]
+|   |   |   |   |   \-- SelectorHeaderComponent <app-selector-header> extends PropertyComponent [DI: PortfolioService, ToolbarService, InputService, UiService, PersistenceService, DataService, ExcelDateFormatterService]
+|   |   |   |   |-- CourseListComponent <app-course-list> extends PropertyComponent [DI: PortfolioService, InputService, UiService, DataService, ExcelDateFormatterService]
+|   |   |   |   |-- HeaderComponent <app-header> [DI: PortfolioService, EntitiesService, InputService, UiService, PersistenceService]
+|   |   |   |   |   |-- HeaderTitleComponent <app-header-title> [DI: PortfolioService, EntitiesService, InputService, UiService]
+|   |   |   |   |   |   \-- SorterComponent <app-sorter> [DI: SorterService, SorterService, SorterService, SorterService, PortfolioService, InputService, UiService]
+|   |   |   |   |   |       |-- ClassifierComponent <app-classifier> [DI: ClassifierService, PortfolioService, InputService, UiService]
+|   |   |   |   |   |       |   \-- ToggleComponent <app-toggle> extends ToggleProvider [DI: ToggleService, InputService, UiService, PersistenceService]
+|   |   |   |   |   |       \-- ToggleComponent <app-toggle> extends ToggleProvider [DI: ToggleService, InputService, UiService, PersistenceService] (see above)
+|   |   |   |   |   \-- ToolbarComponent <app-toolbar> [DI: ToolbarService]
+|   |   |   |   |       |-- MultiToggleComponent <app-multi-toggle> extends ToggleProvider [DI: PortfolioService, InputService, UiService, ToggleService]
+|   |   |   |   |       |-- ToggleComponent <app-toggle> extends ToggleProvider [DI: ToggleService, InputService, UiService, PersistenceService] (see above)
+|   |   |   |   |       \-- TruncatorComponent <app-truncator> [DI: TruncatorService, TruncatorService, TruncatorService, PortfolioService, InputService, UiService]
+|   |   |   |   |           \-- ToggleComponent <app-toggle> extends ToggleProvider [DI: ToggleService, InputService, UiService, PersistenceService] (see above)
+|   |   |   |   |-- IndexComponent <app-index> extends PropertyComponent [DI: PortfolioService, EngineService, ClassifierService, InputService, UiService, DataService, ExcelDateFormatterService]
+|   |   |   |   \-- LanguageComponent <app-language> extends PropertyComponent [DI: ChartService, PortfolioService, InputService, UiService, DataService, ExcelDateFormatterService]
+|   |   |   |-- GeneralTimelineMapComponent <app-general-timeline-map> extends GeneralTimelineComponent
+|   |   |   |   \-- HeaderComponent <app-header> [DI: PortfolioService, EntitiesService, InputService, UiService, PersistenceService] (see above)
+|   |   |   |-- HeaderComponent <app-header> [DI: PortfolioService, EntitiesService, InputService, UiService, PersistenceService] (see above)
+|   |   |   \-- PublicationComponent <app-publication> [DI: PortfolioService, EntitiesService, SorterService, TruncatorService, InputService, UiService, PersistenceService]
+|   |   |       |-- HeaderComponent <app-header> [DI: PortfolioService, EntitiesService, InputService, UiService, PersistenceService] (see above)
+|   |   |       |-- IndexComponent <app-index> extends PropertyComponent [DI: PortfolioService, EngineService, ClassifierService, InputService, UiService, DataService, ExcelDateFormatterService] (see above)
+|   |   |       \-- PublicationListComponent <app-publication-list> extends PropertyComponent [DI: PortfolioService, InputService, UiService, DataService, ExcelDateFormatterService]
+|   |   \-- BackgroundComponent <app-background> [DI: PortfolioService, EntitiesService, InputService, UiService, PersistenceService]
+|   |       |-- EducationComponent <app-education> extends PropertyComponent [DI: PortfolioService, InputService, UiService, DataService, ExcelDateFormatterService]
+|   |       |   |-- PropertyComponent <app-property> extends PropertyProviderComponent [DI: PortfolioService, InputService, UiService, DataService, ExcelDateFormatterService]
+|   |       |   |-- SelectorComponent <app-selector>
+|   |       |   |   \-- SelectorHeaderComponent <app-selector-header> extends PropertyComponent [DI: PortfolioService, ToolbarService, InputService, UiService, PersistenceService, DataService, ExcelDateFormatterService] (see above)
+|   |       |   \-- SelectorHeaderComponent <app-selector-header> extends PropertyComponent [DI: PortfolioService, ToolbarService, InputService, UiService, PersistenceService, DataService, ExcelDateFormatterService] (see above)
+|   |       |-- HeaderComponent <app-header> [DI: PortfolioService, EntitiesService, InputService, UiService, PersistenceService] (see above)
+|   |       |-- PersonalDataComponent <app-personal-data> extends PropertyComponent
+|   |       |   \-- SelectorHeaderComponent <app-selector-header> extends PropertyComponent [DI: PortfolioService, ToolbarService, InputService, UiService, PersistenceService, DataService, ExcelDateFormatterService] (see above)
+|   |       \-- ProfessionalExperienceComponent <app-professional-experience> extends PropertyComponent [DI: PortfolioService, InputService, UiService, DataService, ExcelDateFormatterService]
+|   |           |-- PropertyComponent <app-property> extends PropertyProviderComponent [DI: PortfolioService, InputService, UiService, DataService, ExcelDateFormatterService] (see above)
+|   |           |-- SelectorComponent <app-selector> (see above)
+|   |           \-- SelectorHeaderComponent <app-selector-header> extends PropertyComponent [DI: PortfolioService, ToolbarService, InputService, UiService, PersistenceService, DataService, ExcelDateFormatterService] (see above)
+|   |-- FooterComponent <app-footer> extends FooterProviderComponent [DI: PortfolioService, EntitiesService, InputService, UiService, PersistenceService, DataService]
+|   |   |-- BadgeComponent <app-badge> [DI: PortfolioService, UiService]
+|   |   \-- GeolocationComponent <app-geolocation> [DI: UiService, SanitizerService, GeolocationService]
+|   |-- GeneralTimelineComponent <app-general-timeline> [DI: PortfolioService, EngineService, ChartService, PersistenceService, GeneralTimelineService]
+|   |   \-- HeaderComponent <app-header> [DI: PortfolioService, EntitiesService, InputService, UiService, PersistenceService] (see above)
+|   |-- HeaderComponent <app-header> [DI: PortfolioService, EntitiesService, InputService, UiService, PersistenceService] (see above)
+|   |-- NavigationComponent <app-navigation> [DI: PortfolioService, EntitiesService, GeneralTimelineService, UiService, PersistenceService]
+|   |-- PipelineComponent <app-pipeline> extends FooterComponent [DI: PortfolioService, EntitiesService, InputService, UiService, PersistenceService, DataService]
+|   |   |-- BadgeComponent <app-badge> [DI: PortfolioService, UiService] (see above)
+|   |   \-- HeaderComponent <app-header> [DI: PortfolioService, EntitiesService, InputService, UiService, PersistenceService] (see above)
+|   |-- ProjectComponent <app-project> [DI: PortfolioService, EngineService, EntitiesService, ChartService, SorterService, TruncatorService, InputService, UiService, PersistenceService, DataService, GanttChartService]
+|   |   |-- HeaderComponent <app-header> [DI: PortfolioService, EntitiesService, InputService, UiService, PersistenceService] (see above)
+|   |   |-- HeaderTitleComponent <app-header-title> [DI: PortfolioService, EntitiesService, InputService, UiService] (see above)
+|   |   |-- ProjectCardComponent <app-project-card> extends PropertyComponent
+|   |   |-- ProjectContributionsComponent <app-project-contributions> extends ProjectListComponent [DI: PortfolioService, EngineService, SorterService, TruncatorService, UiService, ExcelDateFormatterService]
+|   |   |-- ProjectGanttChartComponent <app-project-gantt-chart> [DI: PortfolioService]
+|   |   |-- ProjectIndexComponent <app-project-index> extends PropertyComponent [DI: PortfolioService, EngineService, SorterService, TruncatorService, InputService, UiService, DataService, ExcelDateFormatterService]
+|   |   \-- ProjectListComponent <app-project-list> [DI: PortfolioService, EngineService, SorterService, TruncatorService, UiService, ExcelDateFormatterService]
+|   |-- ProjectGanttChartMapComponent <app-project-gantt-chart-map> extends ProjectGanttChartComponent [DI: PortfolioService]
+|   |-- ProjectSummaryComponent <app-project-summary> [DI: PortfolioService, EntitiesService, SorterService, TruncatorService, InputService, UiService, PersistenceService]
+|   |   |-- HeaderComponent <app-header> [DI: PortfolioService, EntitiesService, InputService, UiService, PersistenceService] (see above)
+|   |   |-- MapComponent <app-map> [DI: PortfolioService, MapService, EngineService]
+|   |   \-- SpectrumComponent <app-spectrum> extends SpectrumProviderComponent [DI: PortfolioService, EngineService, SorterService, TruncatorService, InputService, UiService, PersistenceService, ChartService]
+|   |       \-- IndexComponent <app-index> extends PropertyComponent [DI: PortfolioService, EngineService, ClassifierService, InputService, UiService, DataService, ExcelDateFormatterService] (see above)
+|   |-- ReferenceArchitectureComponent <app-reference-architecture> extends FooterComponent [DI: PortfolioService, EntitiesService, InputService, UiService, PersistenceService, DataService]
+|   |   \-- HeaderComponent <app-header> [DI: PortfolioService, EntitiesService, InputService, UiService, PersistenceService] (see above)
+|   |-- SearchComponent <app-search> extends SearchProviderComponent [DI: PortfolioService, EngineService, InputService, UiService, SearchHistoryService, PersistenceService]
+|   |   \-- ToolbarComponent <app-toolbar> [DI: ToolbarService] (see above)
+|   |-- ServiceCatalogComponent <app-service-catalog> extends FooterComponent [DI: PortfolioService, EntitiesService, InputService, UiService, PersistenceService, DataService]
+|   |   |-- BadgeComponent <app-badge> [DI: PortfolioService, UiService] (see above)
+|   |   \-- HeaderComponent <app-header> [DI: PortfolioService, EntitiesService, InputService, UiService, PersistenceService] (see above)
+|   |-- SettingsSharerComponent <app-settings-sharer> [DI: InputService, UiService, SanitizerService, PersistenceService, ChangeNotificationService]
+|   |-- ThemeChangerComponent <app-theme-changer> [DI: UiService, ThemeChangerService]
+|   \-- VersionComponent <app-version> extends FooterComponent [DI: PortfolioService, EntitiesService, InputService, UiService, PersistenceService, DataService]
+|       |-- BadgeComponent <app-badge> [DI: PortfolioService, UiService] (see above)
+|       \-- HeaderComponent <app-header> [DI: PortfolioService, EntitiesService, InputService, UiService, PersistenceService] (see above)
+|-- PropertyProviderComponent <app-property-provider> [DI: PortfolioService, UiService, ExcelDateFormatterService]
+|-- SearchProviderComponent <app-search-provider> [DI: PortfolioService, EngineService, InputService, UiService, PersistenceService]
+|-- SpectrumProviderComponent <app-spectrum-provider> [DI: PortfolioService, SorterService, TruncatorService, UiService, PersistenceService]
+|-- StylesheetsComponent <app-stylesheets>
+\-- WebpageComponent <app-webpage> [DI: PortfolioService, UiService, DataLoaderService]
+    \-- SocBarComponent <app-soc-bar> [DI: UiService] (see above)

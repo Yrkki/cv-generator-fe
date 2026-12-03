@@ -1,0 +1,54 @@
+PortfolioService (constructor dependencies; app service/model classes only)
+|-- public toolbarService: ToolbarService
+|   |-- protected engine: EngineService
+|   |   |-- public searchService: SearchService
+|   |   |   |-- public filterService: FilterService
+|   |   |   |   |-- private searchEngineService: SearchEngineService
+|   |   |   |   |   \-- private searchTokenizerService: SearchTokenizerService
+|   |   |   |   |-- public countCacheService: CountCacheService
+|   |   |   |   |   |-- public uiService: UiService
+|   |   |   |   |   |   |-- public imageService: ImageService
+|   |   |   |   |   |   |   |-- private entitiesModel: EntitiesModel
+|   |   |   |   |   |   |   \-- private dataService: DataService
+|   |   |   |   |   |   |       \-- public imageDataService: ImageDataService
+|   |   |   |   |   |   |-- public localizationService: LocalizationService
+|   |   |   |   |   |   |-- private entitiesModel: EntitiesModel (see above)
+|   |   |   |   |   |   \-- public uiAdjusterService: UiAdjusterService
+|   |   |   |   |   |-- private tagCloudProcessorService: TagCloudProcessorService
+|   |   |   |   |   |   \-- private excelDateFormatterService: ExcelDateFormatterService
+|   |   |   |   |   |-- private model: ModelModel
+|   |   |   |   |   |   |-- private portfolioModel: PortfolioModel
+|   |   |   |   |   |   |-- private filteredModel: FilteredModel
+|   |   |   |   |   |   |   \-- public classifierService: ClassifierService
+|   |   |   |   |   |   |       |-- public uiService: UiService (see above)
+|   |   |   |   |   |   |       |-- public persistenceService: PersistenceService
+|   |   |   |   |   |   |       |   |-- public entitiesModel: EntitiesModel (see above)
+|   |   |   |   |   |   |       |   \-- public uiDisplayValuesService: UiDisplayValuesService
+|   |   |   |   |   |   |       |       \-- private uiService: UiService (see above)
+|   |   |   |   |   |   |       \-- public ontologyService: OntologyService
+|   |   |   |   |   |   |           \-- public ontologyAdjusterService: OntologyAdjusterService
+|   |   |   |   |   |   \-- private entitiesModel: EntitiesModel (see above)
+|   |   |   |   |-- private chartService: ChartService
+|   |   |   |   |   |-- protected chartColorService: ChartColorService
+|   |   |   |   |   |   \-- public chartModel: ChartModel
+|   |   |   |   |   |-- public chartModel: ChartModel (see above)
+|   |   |   |   |   \-- public uiService: UiService (see above)
+|   |   |   |-- private model: ModelModel (see above)
+|   |   |   \-- private changeNotificationService: ChangeNotificationService
+|   |   \-- public model: ModelModel (see above)
+|   |-- public filterService: FilterService (see above)
+|   |-- public filterGeneralTimelineService: FilterGeneralTimelineService
+|   |   \-- private model: ModelModel (see above)
+|   |-- public classifierService: ClassifierService (see above)
+|   |-- public model: ModelModel (see above)
+|   \-- public imageErrorService: ImageErrorService
+|   |-- public chartService: ChartService (see above)
+|   |-- public persistenceService: PersistenceService (see above)
+|   |-- public model: ModelModel (see above)
+|   \-- public changeNotificationService: ChangeNotificationService (see above)
+|-- public persistenceService: PersistenceService (see above)
+|-- private countCacheService: CountCacheService (see above)
+|-- public engine: EngineService (see above)
+\-- public model: ModelModel (see above)
+
+This tree follows constructor-injected app service and model classes reachable from PortfolioService. Shared instances are expanded at first occurrence and marked "(see above)" thereafter. Angular/framework and browser-provided dependencies are omitted; services outside this reachable graph are not listed.

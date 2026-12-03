@@ -1,0 +1,11 @@
+TYPES TIER
+Source: src/app/types/
+Purpose: Supplemental and ambient TypeScript declarations grouped by declared type/module.
+
+DECLARATION TREES
+Supplemental declaration trees grouped by module/type declaration
+chart-js-hacks.d.ts
+country-regex.d.ts
+\-- ambient module 'country-regex'
+plotly.d.ts
+\-- ambient module 'plotly.js/dist/plotly-geo.min.js'

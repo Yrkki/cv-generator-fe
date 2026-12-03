@@ -1,0 +1,78 @@
+ENUMS TIER
+Source: src/app/enums/
+Purpose: Shared enum types and the application classes that consume them.
+
+ENUM TREES
+Enum consumption trees (enum values shown at the enum node; application class consumers beneath)
+ClassifierKind { Strong, Medium, Weak, Explicit, Direct, Classic }
+|-- AccomplishmentClassifiableService
+|-- CategoryComponent
+|-- ClassifierComponent
+\-- ClassifierService
+GeolocationProvider { geolocation, ipapi }
+\-- GeolocationService
+Go { Home, Back, Forward }
+|-- ClassifierComponent
+|-- ClassifierService
+|-- EngineService
+|-- HeaderTitleComponent
+|-- SorterComponent
+\-- SorterService
+NavState { Closed, Open, SemiOpen }
+|-- ContextComponent
+|-- ContextService
+\-- ContextSwitcherComponent
+SorterKind { Accomplishments, Publications, Spectrum, Projects }
+|-- AccomplishmentComponent
+|-- HeaderTitleComponent
+|-- ProjectComponent
+|-- ProjectContributionsComponent
+|-- ProjectIndexComponent
+|-- ProjectListComponent
+|-- ProjectSummaryComponent
+|-- PublicationComponent
+|-- SorterComponent
+|-- SorterService
+|-- SorterServiceFactory
+\-- SpectrumComponent
+SortOrder { Ascending, Descending }
+\-- SorterService
+TagCloudDisplayMode { tagCloud, chart, both }
+|-- MultiToggleComponent
+|-- ProjectSummaryComponent
+|-- SpectrumProviderComponent
+\-- ToolbarService
+ToggleKind { InstantSearch, ContentColumns, LayoutColumns, Responsive, FocusThreshold, TagCloudEmphasis, Context, Pagination, Tinted, Microprinted, Captions, Decorations, SpacedOut, EditMode, ToolbarCollapsed }
+|-- AccomplishmentComponent
+|-- AccomplishmentsComponent
+|-- BackgroundComponent
+|-- ClassifierComponent
+|-- ContextSwitcherComponent
+|-- FooterComponent
+|-- FooterProviderComponent
+|-- GeneralTimelineComponent
+|-- HeaderComponent
+|-- PortfolioComponent
+|-- ProjectComponent
+|-- ProjectSummaryComponent
+|-- SearchProviderComponent
+|-- SorterComponent
+|-- ToggleComponent
+|-- ToggleService
+|-- ToolbarComponent
+|-- TruncatorComponent
+|-- TruncatorService
+\-- UiDisplayValuesService
+TruncatorKind { Cv, Ps, Pp }
+|-- AccomplishmentComponent
+|-- ProjectComponent
+|-- ProjectContributionsComponent
+|-- ProjectIndexComponent
+|-- ProjectListComponent
+|-- ProjectSummaryComponent
+|-- PublicationComponent
+|-- SpectrumComponent
+|-- ToolbarComponent
+|-- TruncatorComponent
+|-- TruncatorService
+\-- TruncatorServiceFactory

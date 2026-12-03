@@ -1,0 +1,24 @@
+STYLESHEETS TIER
+Source: src/app/stylesheets/
+Purpose: Sass modules connected through @use and @forward relationships.
+
+SASS TREES
+Sass @use/@forward dependency trees
+|-- src/app/components/stylesheets/stylesheets.component.animation.scss
+|-- src/app/components/stylesheets/stylesheets.component.color.scss
+|-- src/app/components/stylesheets/stylesheets.component.columns.scss
+|-- src/app/components/stylesheets/stylesheets.component.decorations.scss
+|-- src/app/components/stylesheets/stylesheets.component.print.scss
+|-- src/app/components/stylesheets/stylesheets.component.screen.scss
+|-- src/app/components/stylesheets/stylesheets.component.scss
+|-- src/app/components/stylesheets/stylesheets.component.sizing.scss
+|-- src/app/stylesheets/caption.scss
+|   \-- src/app/stylesheets/geometry.scss
+|-- src/app/stylesheets/slider-box.scss
+\-- src/app/stylesheets/styles.scss
+    |-- src/app/stylesheets/slider.scss
+    |   |-- src/app/stylesheets/color.scss
+    |   \-- src/app/stylesheets/geometry.scss (see above)
+    \-- src/app/stylesheets/radioslider.scss
+        |-- src/app/stylesheets/color.scss (see above)
+        \-- src/app/stylesheets/geometry.scss (see above)

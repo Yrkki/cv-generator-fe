@@ -1,0 +1,15 @@
+CLASSES TIER
+Source: src/app/classes/
+Purpose: Domain classes related by inheritance and implemented contracts.
+
+CLASS TREES
+Classes (inheritance and implemented contracts)
+|-- Indexable implements IIndexable
+|   |-- Accomplishment implements IAccomplishment
+|   |-- Cv implements ICv
+|   |-- Entities implements IEntities
+|   |-- GanttChartEntry implements IGanttChartEntry
+|   |-- GeneralTimelineEntry implements IGeneralTimelineEntry
+|   \-- Ui implements IUi
+|-- Logger implements ILogger
+\-- Ontology

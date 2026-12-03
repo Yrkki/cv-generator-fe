@@ -1,0 +1,32 @@
+INTERFACES TIER
+Source: src/app/interfaces/
+Purpose: Contracts related by inheritance and the classes that implement them.
+
+CONTRACT TREES
+Interface inheritance trees; implementing application classes are noted on each contract
+|-- Badge
+|-- ILogger [implemented by: ConsoleLoggerService, Logger]
+|-- Indexable
+|   |-- Accomplishment
+|   |   |-- Course
+|   |   |   \-- Certification
+|   |   |-- Language
+|   |   \-- Publication
+|   |-- Context
+|   |-- ContextConfiguration
+|   |-- Cv
+|   |-- Education
+|   |-- Entities
+|   |-- Entity
+|   |-- GanttChartEntry
+|   |-- GeneralTimelineEntry
+|   |-- Language (see above)
+|   |-- OntologyEntry
+|   |-- PersonalData
+|   |-- ProfessionalExperience
+|   |-- Project
+|   |-- Publication (see above)
+|   |-- Ui
+|   \-- UiEntry
+|-- ResponsiveChangedEvent
+\-- ToggleContext

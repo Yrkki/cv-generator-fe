@@ -1,0 +1,9 @@
+PIPES TIER
+Source: src/app/pipes/
+Purpose: Angular pipes, their declaring modules, and templates that invoke them.
+
+PIPE TREES
+Pipe declaration -> declaring NgModule -> template usage trees
+KeysPipe (pipe 'keys')
+|-- NavigationModule
+\-- src/app/components/navigation/navigation.component.html
