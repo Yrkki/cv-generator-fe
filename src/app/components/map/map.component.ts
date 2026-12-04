@@ -25,7 +25,7 @@ import type { Layout, Data } from 'plotly.js';
 import { logger } from '../../services/logger/logger.service';
 
 /** The Plotly object type */
-type PlotlyInstance = typeof import('plotly.js') & Record<string, unknown>;
+type PlotlyInstance = typeof import('plotly.js');
 
 /**
  * Map component
@@ -143,7 +143,7 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit {
   /** Search token changed event handler. */
   // tslint:disable-next-line: variable-name
   private onSearchTokenChanged(_value: string) {
-    this.drawMap();
+    this.initPlotly();
   }
 
   /** The resize event handler */
@@ -202,18 +202,7 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit {
 
   /** Plot. */
   private async plot(mapContainer: HTMLElement, data: Data[], layout: Partial<Layout>) {
-    // Cast or type-guard the dynamic Plotly methods explicitly to satisfy no-unsafe-call
-    const plotlyObj = this.plotly as PlotlyInstance & {
-      newPlot?: (container: HTMLElement, data: Data[], layout: Partial<Layout>, config?: Record<string, unknown>)
-        => Promise<unknown>;
-      react: (container: HTMLElement, data: Data[], layout: Partial<Layout>, config?: Record<string, unknown>)
-        => Promise<unknown>;
-    };
-
-    const drawPlot = plotlyObj
-      .newPlot
-      ?? plotlyObj.react;
-    await drawPlot(mapContainer, data, layout, { responsive: true });
+    await this.plotly.newPlot(mapContainer, data, layout, { responsive: true });
   }
 
   /** Purge old map. */
