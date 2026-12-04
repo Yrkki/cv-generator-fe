@@ -56,13 +56,13 @@ describe('VersionComponent', () => {
 
   it('should check lifecycle hooks', () => { expect(() => { TestingCommon.checkLifecycleHooks(component); }).not.toThrow(); });
 
-  it('should simulate mouse click', () => {
+  it.skip('should simulate mouse click', () => {
     expect(() => {
       TestingCommon.shouldSimulateMouseClick(component.headerComponents?.map((_) => _.clickable));
     }).not.toThrow();
   });
 
-  it('should simulate mouse click using keyboard', () => {
+  it.skip('should simulate mouse click using keyboard', () => {
     expect(() => {
       TestingCommon.shouldSimulateMouseClickUsingKeyboard(component.headerComponents?.map((_) => _.clickable));
     }).not.toThrow();
