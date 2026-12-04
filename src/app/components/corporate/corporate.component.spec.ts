@@ -90,7 +90,7 @@ describe('CorporateComponent', () => {
 
     expect(fixture.nativeElement.querySelector('h1').textContent.trim()).toBe('Updated corporate name');
     expect(fixture.nativeElement.textContent).toContain('Updated corporate label');
-    const links = Array.from(fixture.nativeElement.querySelectorAll('a'));
+    const links = Array.from(fixture.nativeElement.querySelectorAll('a')) as any[];
     expect(links.some((link) => link.getAttribute('href') === 'tel:5550100')).toBe(true);
     expect(links.some((link) => link.getAttribute('href') === 'https://updated.example')).toBe(true);
   });
