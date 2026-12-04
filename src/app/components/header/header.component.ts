@@ -26,15 +26,21 @@ import { ToggleKind } from '../../enums/toggle-kind.enum';
 import { HeaderTitleComponent } from '../header-title/header-title.component';
 import { ToolbarComponent } from '../toolbar/toolbar.component';
 
+/** Bootstrap Collapse interface */
 interface BootstrapCollapse {
+  /** getOrCreateInstance function */
   getOrCreateInstance(element: Element, config: { toggle: boolean }): BootstrapCollapseInstance;
 }
 
+/** Bootstrap Collapse Instance interface */
 interface BootstrapCollapseInstance {
+  /** toggle function */
   toggle(): void;
 }
 
+/** Bootstrap Global interface */
 interface BootstrapGlobal {
+  /** Collapse property */
   Collapse: BootstrapCollapse;
 }
 

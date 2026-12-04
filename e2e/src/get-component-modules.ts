@@ -16,6 +16,7 @@
 import { readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
 
+/** Component Modules getter function. */
 export const getComponentModules = (): { moduleName: string; fileName: string }[] => {
   const componentsDir = join(__dirname, '../../src/app/components');
   return readdirSync(componentsDir, { withFileTypes: true })
