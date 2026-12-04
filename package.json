@@ -573,8 +573,8 @@
     "@types/spdy": "^3.4.9",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
-    "@vitest/browser-playwright": "^4.1.12",
-    "@vitest/coverage-istanbul": "^4.1.12",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-istanbul": "^5.1.2",
     "angular-eslint": "22.8.0",
     "auto-changelog": "2.7.0",
     "conventional-changelog-angular": "^9.4.0",
@@ -602,7 +602,7 @@
     "ts-node": "10.9.2",
     "typescript": "^6.0.3",
     "typescript-eslint": "8.74.0",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=26.0.0 <27",
