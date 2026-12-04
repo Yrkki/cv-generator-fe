@@ -21,7 +21,7 @@ import { PortfolioService } from '../../services/portfolio/portfolio.service';
 import { MapService } from '../../services/map/map.service';
 import { EngineService } from '../../services/engine/engine.service';
 
-import type { Layout, PlotData } from 'plotly.js';
+import type { Layout, Data } from 'plotly.js';
 import { logger } from '../../services/logger/logger.service';
 
 /** The Plotly object type */
@@ -195,25 +195,25 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit {
     await this.purgeOldMap();
     if (!this.mapHTMLElement) { return; }
     this.updateMapHeight();
-    await this.plot(this.mapHTMLElement, data as unknown as Partial<PlotData>[], layout as unknown as Partial<Layout>);
+    await this.plot(this.mapHTMLElement, data as Data[], layout as unknown as Partial<Layout>);
     this.plotReady = true;
     this.resize();
   }
 
   /** Plot. */
-  private async plot(mapContainer: HTMLElement, data: Partial<PlotData>[], layout: Partial<Layout>) {
+  private async plot(mapContainer: HTMLElement, data: Data[], layout: Partial<Layout>) {
     // Cast or type-guard the dynamic Plotly methods explicitly to satisfy no-unsafe-call
     const plotlyObj = this.plotly as PlotlyInstance & {
-      newPlot?: (container: HTMLElement, data: Partial<PlotData>[], layout: Partial<Layout>, config?: Record<string, unknown>)
+      newPlot?: (container: HTMLElement, data: Data[], layout: Partial<Layout>, config?: Record<string, unknown>)
         => Promise<unknown>;
-      react: (container: HTMLElement, data: Partial<PlotData>[], layout: Partial<Layout>, config?: Record<string, unknown>)
+      react: (container: HTMLElement, data: Data[], layout: Partial<Layout>, config?: Record<string, unknown>)
         => Promise<unknown>;
     };
 
     const drawPlot = plotlyObj
       .newPlot
       ?? plotlyObj.react;
-    await drawPlot(mapContainer, data, layout, { showLink: false, responsive: true });
+    await drawPlot(mapContainer, data, layout, { responsive: true });
   }
 
   /** Purge old map. */

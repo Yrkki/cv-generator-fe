@@ -19,7 +19,7 @@ import { Indexable } from '../../interfaces/indexable';
 import { ModelModel } from '../../model/model/model.model';
 
 import { CountryCodeService } from '../country-code/country-code.service';
-import { PlotData } from 'plotly.js';
+import { ChoroplethData } from 'plotly.js';
 
 /**
  * A map service.
@@ -40,6 +40,7 @@ export class MapService {
         resolution: 50,
         projection: { type: 'robinson', scale: 4.5 },
         center: { lon: 35, lat: 52 },
+        fitbounds: false,
         bgcolor: 'rgba(0,0,0,0)',
         showocean: true, oceancolor: 'rgba(0,255,255,0.2)',
         showland: false, landcolor: 'rgba(0,0,0,0.2)',
@@ -90,7 +91,7 @@ export class MapService {
    * @param colorScaleMinValue The color scale min value.
    * @param text The Text.
    */
-  private getData(locations: any[], z: number[], text: any[], colorScaleMinValue: number): Partial<PlotData>[] {
+  private getData(locations: any[], z: number[], text: any[], colorScaleMinValue: number): Partial<ChoroplethData>[] {
     return [{
       type: 'choropleth',
       locationmode: 'ISO-3',
