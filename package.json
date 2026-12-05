@@ -542,7 +542,7 @@
     "plotly.js": "^4.3.1",
     "rxjs": "^7.8.2",
     "spdy": "^4.0.2",
-    "tar": "^8.1.2",
+    "tar": "^8.1.3",
     "tslib": "^2.9.1"
   },
   "devDependencies": {
@@ -582,7 +582,7 @@
     "enhanced-resolve": "5.27.2",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
-    "eslint-plugin-jsdoc": "65.7.1",
+    "eslint-plugin-jsdoc": "65.7.2",
     "eslint-plugin-prefer-arrow-functions": "^3.10.2",
     "figlet": "^1.13.0",
     "figlet-cli": "^0.3.0",
