@@ -530,7 +530,7 @@
     "@snyk/protect": "^1.1309.1",
     "@tailorbrands/node-exporter-prometheus": "2.0.7",
     "bootstrap": "^5.3.9",
-    "chart.js": "^4.6.2",
+    "chart.js": "^4.6.3",
     "compression": "1.8.2",
     "cors": "^2.8.6",
     "country-regex": "^1.1.0",
@@ -542,7 +542,7 @@
     "plotly.js": "^4.3.1",
     "rxjs": "^7.8.2",
     "spdy": "^4.0.2",
-    "tar": "^8.1.3",
+    "tar": "^8.1.4",
     "tslib": "^2.9.1"
   },
   "devDependencies": {
@@ -582,8 +582,8 @@
     "enhanced-resolve": "5.27.2",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
-    "eslint-plugin-jsdoc": "65.7.2",
-    "eslint-plugin-prefer-arrow-functions": "^3.10.2",
+    "eslint-plugin-jsdoc": "65.7.3",
+    "eslint-plugin-prefer-arrow-functions": "^4.0.0",
     "figlet": "^1.13.0",
     "figlet-cli": "^0.3.0",
     "globals": "^17.15.0",
