@@ -542,7 +542,7 @@
     "plotly.js": "^4.3.1",
     "rxjs": "^7.8.2",
     "spdy": "^4.0.2",
-    "tar": "^8.1.10",
+    "tar": "^8.1.12",
     "tslib": "^2.9.1"
   },
   "devDependencies": {
@@ -571,8 +571,8 @@
     "@szmarczak/http-timer": "5.0.1",
     "@types/node": "26.6.12",
     "@types/spdy": "^3.4.9",
-    "@typescript-eslint/eslint-plugin": "^8.76.0",
-    "@typescript-eslint/parser": "^8.76.0",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
     "@vitest/browser-playwright": "^5.1.2",
     "@vitest/coverage-istanbul": "^5.1.2",
     "angular-eslint": "22.8.0",
@@ -582,11 +582,11 @@
     "enhanced-resolve": "5.27.3",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
-    "eslint-plugin-jsdoc": "65.9.0",
+    "eslint-plugin-jsdoc": "65.9.1",
     "eslint-plugin-prefer-arrow-functions": "^4.0.0",
     "figlet": "^1.13.0",
     "figlet-cli": "^0.3.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "heroku": "^11.15.0",
     "jsdom": "^31.3.0",
     "lighthouse": "^13.9.1",
@@ -601,7 +601,7 @@
     "stylelint-order": "^9.0.0",
     "ts-node": "10.9.2",
     "typescript": "^6.0.3",
-    "typescript-eslint": "8.76.0",
+    "typescript-eslint": "8.77.0",
     "vitest": "^5.1.2"
   },
   "engines": {
