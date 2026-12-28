@@ -542,7 +542,7 @@
     "plotly.js": "^4.4.0",
     "rxjs": "^7.8.2",
     "spdy": "^4.0.2",
-    "tar": "^8.2.2",
+    "tar": "^8.2.3",
     "tslib": "^2.9.1"
   },
   "devDependencies": {
@@ -571,8 +571,8 @@
     "@szmarczak/http-timer": "5.0.1",
     "@types/node": "26.6.12",
     "@types/spdy": "^3.4.9",
-    "@typescript-eslint/eslint-plugin": "^8.77.0",
-    "@typescript-eslint/parser": "^8.77.0",
+    "@typescript-eslint/eslint-plugin": "^8.79.0",
+    "@typescript-eslint/parser": "^8.79.0",
     "@vitest/browser-playwright": "^5.1.2",
     "@vitest/coverage-istanbul": "^5.1.2",
     "angular-eslint": "22.9.0",
@@ -601,7 +601,7 @@
     "stylelint-order": "^9.0.0",
     "ts-node": "10.9.2",
     "typescript": "^6.0.3",
-    "typescript-eslint": "8.77.0",
+    "typescript-eslint": "8.79.0",
     "vitest": "^5.1.2"
   },
   "engines": {
