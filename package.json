@@ -582,7 +582,7 @@
     "enhanced-resolve": "5.27.3",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
-    "eslint-plugin-jsdoc": "65.10.4",
+    "eslint-plugin-jsdoc": "65.11.0",
     "eslint-plugin-prefer-arrow-functions": "^4.0.0",
     "figlet": "^1.13.2",
     "figlet-cli": "^0.3.0",
